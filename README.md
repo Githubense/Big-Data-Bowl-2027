@@ -6,26 +6,40 @@ A quick throw may take advantage of a brief opening. Would the receiver still be
 
 ## What we found
 
-**1. Receivers had 0.57 yards more room on quick throws.** At release, the intended receiver averaged 3.82 yards from the nearest defender on quick throws and 3.24 yards on later throws. Outs showed the largest difference (1.02 yards).
+**1. Receivers had 0.57 yards more room on quick throws.** Average separation at release was 3.82 yards on quick throws and 3.24 on later throws. Outs showed the largest difference (1.02 yards).
 
 ![Quick throws showed more separation on outs, hitches and slants.](figures/separation-by-route.png)
 
 *Figure 1. Of 739 passes to rookie wide receivers in the 2023 and 2024 regular seasons, 279 were quick (1.1–2.0 seconds after the snap) and 460 were later (2.1–3.0 seconds). Differences use unrounded averages.*
 
-**2. The gap persisted on comparable plays.** We matched plays by receiver, route, alignment and coverage type. After accounting for starting space and play context, receivers still had **0.77 yards more separation** on quick throws.
+**2. The gap persisted on comparable plays.** We matched receiver, route, alignment and coverage type. After adjusting for starting space and play context, intended receivers had **0.77 yards more separation** on quick throws.
 
 ![Adjusted separation was 0.77 yards greater for intended targets and 0.71 yards greater across all comparable routes.](figures/matched-separation.png)
 
 *Figure 2. Circles show 380 passes to 37 receivers. Squares include all 2,286 comparable routes by 48 receivers, even when the pass went elsewhere. Lines show 95% confidence intervals.*
 
-## The problem
+## How often did receivers have more room?
 
-On quick throws, the primary defender was already **0.39 yards farther away at the snap** across all comparable routes. For intended targets alone, that difference was 0.85 yards. The quarterback may have thrown sooner because the receiver already had room.
+We compared each quick route with that receiver’s average on matching later throws. For targets, we compared only passes to that receiver.
+
+| Quick throws | More room at the snap | More room at release |
+|---|---:|---:|
+| All comparable routes | 452/840 (53.8%) | 499/840 (59.4%) |
+| Distinct plays | 442/822 (53.8%) | 490/822 (59.6%) |
+| Intended targets only | 96/166 (57.8%) | 106/166 (63.9%) |
+
+*We use the primary defender at the snap and the nearest defender at release. A play counts once per column if any comparable receiver had extra room.*
+
+After accounting for how often each receiver played, the average starting gap was **0.39 yards (6.5%) larger** across comparable routes and **0.85 yards (14.9%) larger** for intended targets. On **399 of 822 quick plays (48.5%)**, at least one receiver started with 0.39 extra yards or more.
+
+## Why the starting gap matters
+
+With extra space at the snap, intended receivers had more room at release on **75 of 96 plays (78.1%)**. Without that head start, they did on **31 of 70 (44.3%)**.
+
+Receivers had more room on quick throws, but the quarterback may have thrown sooner because he saw an opening. We can’t tell whether throwing earlier created that room or led to more catches or yards.
 
 ## Proposed simulation
 
-Adapt the defender simulation from [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist). Train it on plays where the quarterback waited. Pause a quick throw at release and compare the actual gap with the predicted gap to the same defender if the quarterback had waited half a second.
-
-This can flag plays where throwing early may have preserved space. It cannot prove that timing alone caused the difference.
+Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
 
 [Read the analysis and simulation results in the notebook](WR_Quick_Throw_Separation.ipynb)
