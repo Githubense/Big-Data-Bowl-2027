@@ -212,3 +212,25 @@ The simulation followed 34 receivers with a tracked defensive back within five y
 We gave each receiver equal weight before matching and checked the first 10, 20 and 40 eligible targets separately. None showed a reliable gain. Playing time still limits who we can study. The simulation included 18 of 32 receivers drafted in rounds 1–3 and only 2 of 30 undrafted receivers.
 
 [Read the expanded tests in the notebook](WR_Quick_Throw_Separation.ipynb#Quick-throws-across-three-seasons)
+
+## Does defender movement explain the difference?
+
+We retrained the movement, catch and yards-after-catch models without release timing. For the same 49 quick throws, we compared throwing immediately with waiting half a second.
+
+| Forecast | Catch probability | Receiving yards per target |
+|---|---:|---:|
+| Throw now | 63.03% | 4.77 |
+| Wait while both players move | 63.18% | 4.78 |
+| Wait while only the defender moves | 66.07% | 4.93 |
+
+**The small advantage for throwing early disappeared.** Freezing the receiver lets a defender run past the receiver’s old position. That can make waiting look good even when the defender is following the route. On the 48 comparable real throws where the quarterback waited, the gap narrowed on 22.
+
+![The quick-throw advantage falls close to zero after removing timing. The defender estimate depends on whether the receiver moves.](figures/without-release-time.png)
+
+*Figure 16. Positive differences favor throwing now. Lines show the middle 95% of 200 receiver-weighted refits. The last row averages the defender’s contribution with the receiver stationary and moving. Only the extra half-second before release changes. Both players move during ball flight.*
+
+The model attributed **+0.09 yards** to defender movement and **−0.11 yards** to receiver movement. The defender estimate ranged from +0.02 to +0.24 yards in the middle 95% of refits. After accounting for the six comparisons, the wider range included zero (−0.01 to +0.28). The catch difference with the receiver frozen also lost statistical support after this adjustment.
+
+The model predicted defender position about 0.06 yards more accurately than a straight-line forecast. On 189 held-out throws, a simpler model trained on the broader target sample predicted catches and yards about as well. We found no reliable reason to throw earlier based on defender movement alone.
+
+[See the retraining, movement checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Retraining-without-release-timing)
