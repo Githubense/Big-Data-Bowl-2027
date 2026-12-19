@@ -52,6 +52,16 @@ Only **42 catches by 21 receivers** still matched by route and depth when we req
 
 Each extra yard from that defender at the catch corresponded to **0.40 more YAC** overall (95% interval −0.12 to +1.23). The [catch analysis](WR_Quick_Throw_Separation.ipynb#Separation-at-the-catch) found no clear evidence of a stronger link on quick throws. Omitting one 29-yard run reversed the average YAC difference.
 
+## Who closed the gap?
+
+Quick passes left the quarterback’s hand earlier, but flight times were similar (0.86 vs 0.83 seconds). From release to catch, the gap shrank on 14 of 17 quick throws. **The defender did more of the closing on 12 of those 14.**
+
+![On a five-yard out the defender accounted for most of the closing. On a five-yard slant the receiver did.](figures/who-closed.png)
+
+*Figure 4. Two quick throws with similar losses of space. Arrows follow actual player movement, with the offense moving right. The statistical comparison matches the same route and air yards.*
+
+Defender movement closed about three yards in both groups. Receiver movement opened **0.84 yards on quick throws versus 3.13 on later throws**. That explains most of the difference in these 42 catches. The [movement analysis](WR_Quick_Throw_Separation.ipynb#Closing-the-gap) cannot tell us when defenders recognized the throw.
+
 ## Proposed simulation
 
 Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
