@@ -106,4 +106,26 @@ The apparent gain on quick throws fell from **2.09 to 0.57 yards per target** af
 
 We also [held the throw fixed and simulated alternative defender positions](WR_Quick_Throw_Separation.ipynb#What-the-defender-simulation-can-tell-us). Only eight throws matched on timing, route, season and depth when we required the visible defender at arrival to match the nearest distance at release. That's too few to separate individual receiver and defender effects reliably.
 
+## Does throwing right after the break gain more yards against man coverage?
+
+We compared throws 0–0.2 seconds after the receiver’s estimated turn or stop with throws 0.3–0.7 seconds afterward. On 76 targets matched by route and exact air yards, the immediate throws had **1.03 more yards of space at release**. Receivers caught 64% versus 56% of targets, but gained 2.07 fewer yards after the catch per target.
+
+![Throws within 0.2 seconds of the estimated break averaged 5.19 yards per target versus 6.89 for throws 0.3 to 0.7 seconds later. The difference changed direction for delays exactly half a second apart.](figures/after-break.png)
+
+*Figure 8. Of 288 targets against man coverage, 97 had a detectable break by release. We matched 76 targets by 35 receivers, including 72 slants. Misses count as zero. Lines show 95% intervals from 5,000 receiver resamples.*
+
+The [main comparison](WR_Quick_Throw_Separation.ipynb#Throwing-after-the-break) favored waiting by 1.70 yards per target. Comparing delays exactly half a second apart favored throwing immediately by 1.95 yards on 42 targets. **Neither result is precise enough to recommend a throw time.**
+
+## Can Combine tracking tell us who gets open sooner?
+
+Only 38 targets had enough tracking to follow a likely man defender from the snap. On just **two**, the receiver went from under two yards of space to at least two yards for two straight frames by release. That leaves too few observations to predict when receivers first get free.
+
+We tested a related question on 96 comparable throws released within two seconds. Could we predict who had two yards of space **at release**? On **49 of the 52 targets (94%)** with that much room, the receiver also had at least two yards of cushion before the snap. Cushion measures the primary defender. Separation at release measures the nearest defender. Those two snapshots can’t tell us when the receiver got free.
+
+![Adding speed improved predictions in mixed-year testing and in 2025, but hurt when training on 2023 and testing on 2024. Turn data and nonlinear modeling increased error in all three tests.](figures/early-space.png)
+
+*Figure 9. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
+
+Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
+
 [Read the analysis and simulation results in the notebook](WR_Quick_Throw_Separation.ipynb)
