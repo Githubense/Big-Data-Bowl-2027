@@ -160,6 +160,20 @@ On 28 matched rookie targets, immediate throws gained **3.58 more yards per targ
 
 The [regression using all 39 timed rookie targets](WR_Quick_Throw_Separation.ipynb#Slants-at-six-to-eight-air-yards) estimated **+0.05 yards per target** after adjusting for depth and cushion. We found no reliable reason to favor immediate throws at seven yards or across the wider range.
 
+## Do immediate throws exploit defenders protecting the first-down line?
+
+On 21 rookie slants of 6–8 air yards, both the receiver at release and the pass were short of the marker. We excluded goal-to-go plays. The catch rates were identical before matching, 10 of 14 immediate throws and 5 of 7 later throws.
+
+**Only two pairs matched** on route, exact air yards, exact yards to go and starting cushion within half a yard. Both immediate throws were caught. Only one earned a first down.
+
+![Two pairs of seven-yard slants with ten to go. The one first down came on a same-frame throw. We could identify the defender on only that play.](figures/short-of-marker.png)
+
+*Figure 13. Each row is one throw. Dots show the receiver’s downfield position at release. The diamond shows the only likely man defender we could track. The chart omits lateral distance. A missing diamond means the defender’s position was unknown.*
+
+The first down came on a throw recorded in the same frame as the break. The other pair compared third-and-10 with first-and-10. Neither play converted.
+
+When we [included returning receivers](WR_Quick_Throw_Separation.ipynb#Throws-short-of-the-first-down), immediate throws had **1.18 more yards of space at release** across 14 matched targets. Matching down and excluding same-frame throws left six targets and a difference of 0.48 yards. No pair had defender tracking on both plays, so we can’t tell whether defenders were protecting the marker.
+
 ## Can Combine tracking tell us who gets open sooner?
 
 Only 38 targets had enough tracking to follow a likely man defender from the snap. On just **two**, the receiver went from under two yards of space to at least two yards for two straight frames by release. That leaves too few observations to predict when receivers first get free.
@@ -168,7 +182,7 @@ We tested a related question on 96 comparable throws released within two seconds
 
 ![Adding speed improved predictions in mixed-year testing and in 2025, but hurt when training on 2023 and testing on 2024. Turn data and nonlinear modeling increased error in all three tests.](figures/early-space.png)
 
-*Figure 13. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
+*Figure 14. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
 
 Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
 
