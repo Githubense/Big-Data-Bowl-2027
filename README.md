@@ -38,6 +38,10 @@ With extra space at the snap, intended receivers had more room at release on **7
 
 Receivers had more room on quick throws, but the quarterback may have thrown sooner because he saw an opening. We can’t tell whether throwing earlier created that room or led to more catches or yards.
 
+## Did receivers gain more yards after the catch?
+
+Matching by route and exact air yards left 436 catches. Quick throws averaged **3.57 yards after the catch** versus **3.13** on later throws. One four-yard hitch turned into an 80-yard gain. Leaving it out reduced the difference from **0.44 yards to 0.01**. The [separation test](WR_Quick_Throw_Separation.ipynb#Yards-after-the-catch) found no reliable link between extra space at release and a longer run.
+
 ## Proposed simulation
 
 Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
