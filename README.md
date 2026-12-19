@@ -140,6 +140,26 @@ On the original 37 targets, immediate catches averaged 9.85 receiving yards. To 
 
 When we [removed same-frame throws and matched again](WR_Quick_Throw_Separation.ipynb#Catch-rate-and-receiving-yards), 28 targets remained. The immediate group caught 61.0% and needed 83.0% to break even. Using each play only once in the original comparison also brought the difference close to zero. We can’t recommend a release time from these results.
 
+## Why did seven-yard slants look so good?
+
+Before we matched starting cushion, receivers caught 7 of 11 immediate throws and 5 of 9 later throws. **The matching rule excluded three immediate misses and four later completions.** That left 7 of 8 versus 1 of 5.
+
+![On seven-yard slants the raw catch-rate gap grew from 8 to 68 percentage points when we required a similar starting cushion.](figures/slant-selection.png)
+
+*Figure 11. Fractions show catches over targets against man coverage. We kept a throw if the other timing group had a seven-yard slant with pre-snap cushion within half a yard.*
+
+The immediate group had 0.82 more yards of space at release after weighting. The offense also needed more yards for a first down, averaging 11.75 versus 6.80 before weighting. Only 2 of 8 immediate throws and 1 of 5 later throws reached the marker. Just one possible pair shared both down and distance.
+
+## Does it hold across 6–8 yard slants?
+
+On 28 matched rookie targets, immediate throws gained **3.58 more yards per target**. All six throws recorded in the same frame as the break were caught. Requiring release to follow the break by at least one frame and matching again reduced the difference to **+0.11 yards**.
+
+![The difference in receiving yards per target depends on whether same-frame throws count. None of the intervals excludes zero.](figures/slant-depths.png)
+
+*Figure 12. We matched exact air yards and pre-snap cushion within half a yard. Counts are targets. Lines show 95% intervals from resampling receivers. The first four groups overlap. The final row uses separate plays from returning receivers.*
+
+The [regression using all 39 timed rookie targets](WR_Quick_Throw_Separation.ipynb#Slants-at-six-to-eight-air-yards) estimated **+0.05 yards per target** after adjusting for depth and cushion. We found no reliable reason to favor immediate throws at seven yards or across the wider range.
+
 ## Can Combine tracking tell us who gets open sooner?
 
 Only 38 targets had enough tracking to follow a likely man defender from the snap. On just **two**, the receiver went from under two yards of space to at least two yards for two straight frames by release. That leaves too few observations to predict when receivers first get free.
@@ -148,7 +168,7 @@ We tested a related question on 96 comparable throws released within two seconds
 
 ![Adding speed improved predictions in mixed-year testing and in 2025, but hurt when training on 2023 and testing on 2024. Turn data and nonlinear modeling increased error in all three tests.](figures/early-space.png)
 
-*Figure 11. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
+*Figure 13. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
 
 Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
 
