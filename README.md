@@ -62,6 +62,16 @@ Quick passes left the quarterback’s hand earlier, but flight times were simila
 
 Defender movement closed about three yards in both groups. Receiver movement opened **0.84 yards on quick throws versus 3.13 on later throws**. That explains most of the difference in these 42 catches. The [movement analysis](WR_Quick_Throw_Separation.ipynb#Closing-the-gap) cannot tell us when defenders recognized the throw.
 
+## Was the receiver still making his break?
+
+We estimated when the receiver finished turning on an out or slant, or slowed down on a hitch. Across 330 catches matched by route and exact air yards, **69.5% of quick throws and 51.4% of later throws** came before that point.
+
+![Quick throws more often came before the estimated end of the break. The timing difference was smaller in the 37 catches with defender tracking.](figures/route-break.png)
+
+*Figure 5. Left, percentages adjusted to the same mix of routes and air yards. Right, the 37 catches by 19 receivers with a detectable break and the same defender tracked from release to catch. Lines show 95% intervals from resampling receivers.*
+
+On those 37 catches, accounting for [break timing](WR_Quick_Throw_Separation.ipynb#Route-break-timing) barely changed the extra space lost on quick throws, from **2.24 to 2.30 yards**. We measured 0.41 of the 2.24 yards before the estimated end of the break and 1.83 afterward. Both estimates are uncertain. We can’t establish that throwing during the break explains the loss of space.
+
 ## Proposed simulation
 
 Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
