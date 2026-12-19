@@ -234,3 +234,30 @@ The model attributed **+0.09 yards** to defender movement and **−0.11 yards** 
 The model predicted defender position about 0.06 yards more accurately than a straight-line forecast. On 189 held-out throws, a simpler model trained on the broader target sample predicted catches and yards about as well. We found no reliable reason to throw earlier based on defender movement alone.
 
 [See the retraining, movement checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Retraining-without-release-timing)
+
+## When does a defender erase the receiver’s gain?
+
+We followed the same defender for the last half-second before 97 later throws to 38 receivers. The gap shrank 53 times. On just seven plays the receiver’s movement added space and the defender closed even more.
+
+**The clearest clue was a defender already moving toward the receiver** in the preceding 0.3 seconds. The defender erased the receiver’s gain on 6 of 23 such plays (26%) and 1 of 74 others (1%). Comparing later throws with and without that clue at the same route, air yards and career year, with cushion within half a yard, left only three pairs. None of those six plays showed the effect.
+
+We then compared quick and later throws. Matching route, air yards and career year left no tracked pairs with identical starting cushion. Allowing a half-yard difference left 11 later throws with a quick comparison. Five gaps shrank. The receiver moved toward the defender on three. That left two examples.
+
+![The defender erased the receiver’s gain on two matched passes.](figures/defender-closing.png)
+
+*Figure 17. Each dot represents a real wait. The shaded region shows plays where the receiver added space and the defender closed more. The two diamonds mark cases with a comparable quick throw.*
+
+| Later throw | WR added | Defender closed | Gap lost | Cushion, later vs quick |
+|---|---:|---:|---:|---:|
+| 7-yard out | 0.99 yd | 1.90 yd | 0.91 yd | 8.64 vs 8.14 yd |
+| 5-yard slant | 2.24 yd | 2.48 yd | 0.24 yd | 2.01 vs 2.50 yd |
+
+Both examples faced man coverage. Both quick comparisons faced zone. Matching coverage left seven later throws and **zero examples**. On the out, the tracked defender started 6.64 yards away, two yards closer than the recorded cushion. Only one tracked pair had release times exactly half a second apart.
+
+![Receiver and defensive back paths over the final half-second on a seven-yard out and a five-yard slant.](figures/defender-paths.png)
+
+*Figure 18. Each point is 0.1 seconds apart. Open markers show the start of the wait and solid markers show release. The dashed lines measure the gap. These are actual plays.*
+
+On seven matched quick throws with an approaching defender, the simulation estimated that throwing now instead of waiting half a second changed catch probability by −1.55 percentage points and receiving yards by −0.12 per target. Both estimates changed sign across refits. **An approaching defender is worth checking on film. We can’t recommend throwing early based on that cue alone.**
+
+[Review the matching and simulation tests](WR_Quick_Throw_Separation.ipynb#Defender-closing-versus-receiver-separation)
