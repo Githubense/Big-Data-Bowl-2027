@@ -92,4 +92,18 @@ The middle 95% of 200 model refits ranged from **0.56 yards in favor of waiting 
 
 On 64 real throws, a [simpler model](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait) using route, depth, alignment and time had smaller squared errors for catch probability and receiving yards. The simulation assumes the quarterback can still throw to the same receiver at the same depth after waiting. It cannot tell us if pressure would have prevented the pass.
 
+## Could the quarterback be seeing an earlier break?
+
+We added 2025 rookies and compared throws within each season. On 337 matched targets with complete information, quick throws still had **0.95 yards more space at release** after accounting for starting cushion, coverage, receiver movement and play context. The estimated change in receiving yards per target was **−0.08** (95% interval −1.81 to +1.35).
+
+Man coverage gave us a lead. Imagine two five-yard slants, one thrown at 1.8 seconds and one at 2.3. We checked both receivers at **1.8 seconds** to see what the quarterback could have seen at the earlier decision.
+
+![At the earlier decision, the receiver had exited the break on 17 of 34 quick targets and 2 of 23 later targets in man coverage.](figures/man-coverage.png)
+
+*Figure 7. The 57 targets match on season, route, air yards and a half-second difference in release time. Left, raw counts using an estimated turn or stop. Right, receiver-weighted differences with 95% intervals from 5,000 receiver resamples.*
+
+The apparent gain on quick throws fell from **2.09 to 0.57 yards per target** after accounting for the break. Both estimates are uncertain. The quarterback may have thrown sooner because the receiver was already turning. Only four targets still matched when we required the same receiver. In zone coverage, the estimate was −0.61 yards across 212 matched targets. We couldn't establish that the benefit differed by coverage.
+
+We also [held the throw fixed and simulated alternative defender positions](WR_Quick_Throw_Separation.ipynb#What-the-defender-simulation-can-tell-us). Only eight throws matched on timing, route, season and depth when we required the visible defender at arrival to match the nearest distance at release. That's too few to separate individual receiver and defender effects reliably.
+
 [Read the analysis and simulation results in the notebook](WR_Quick_Throw_Separation.ipynb)
