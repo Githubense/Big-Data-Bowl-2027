@@ -116,6 +116,18 @@ We compared throws 0–0.2 seconds after the receiver’s estimated turn or stop
 
 The [main comparison](WR_Quick_Throw_Separation.ipynb#Throwing-after-the-break) favored waiting by 1.70 yards per target. Comparing delays exactly half a second apart favored throwing immediately by 1.95 yards on 42 targets. **Neither result is precise enough to recommend a throw time.**
 
+## Does the extra space hold up with similar starting cushion?
+
+No pair matched the same route, air yards and exact pre-snap cushion. Allowing up to half a yard of difference left **37 targets by 22 receivers**, all on slants of 5–8 air yards.
+
+![The separation difference dropped from 1.03 yards to 0.36 on the 37 comparable targets, then to 0.26 after matching starting cushion. YAC per target showed no clear advantage.](figures/matched-cushion.png)
+
+*Figure 9. Immediate throws came within 0.2 seconds of the estimated break, later throws 0.3–0.7 seconds afterward. The last two rows use the same 37 targets. Lines show 95% intervals from 5,000 receiver resamples. Incomplete passes and interceptions count as zero YAC.*
+
+Most of the drop came from which plays still qualified. Matching cushion on those same plays changed the separation estimate by only 0.10 yards. The remaining **0.26 yards** is too uncertain to call an advantage.
+
+Immediate throws averaged **2.49 YAC per target versus 3.14** for later throws. When we [matched catches with catches](WR_Quick_Throw_Separation.ipynb#Matching-pre-snap-cushion), only 17 remained. They averaged **3.28 versus 7.53 YAC per catch**. Neither comparison gives a reliable reason to prefer one throw time.
+
 ## Can Combine tracking tell us who gets open sooner?
 
 Only 38 targets had enough tracking to follow a likely man defender from the snap. On just **two**, the receiver went from under two yards of space to at least two yards for two straight frames by release. That leaves too few observations to predict when receivers first get free.
@@ -124,7 +136,7 @@ We tested a related question on 96 comparable throws released within two seconds
 
 ![Adding speed improved predictions in mixed-year testing and in 2025, but hurt when training on 2023 and testing on 2024. Turn data and nonlinear modeling increased error in all three tests.](figures/early-space.png)
 
-*Figure 9. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
+*Figure 10. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
 
 Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
 
