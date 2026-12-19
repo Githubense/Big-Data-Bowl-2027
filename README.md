@@ -72,8 +72,24 @@ We estimated when the receiver finished turning on an out or slant, or slowed do
 
 On those 37 catches, accounting for [break timing](WR_Quick_Throw_Separation.ipynb#Route-break-timing) barely changed the extra space lost on quick throws, from **2.24 to 2.30 yards**. We measured 0.41 of the 2.24 yards before the estimated end of the break and 1.83 afterward. Both estimates are uncertain. We can’t establish that throwing during the break explains the loss of space.
 
-## Proposed simulation
+## Is a quick throw better than waiting half a second?
 
-Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
+**We found no reliable advantage.** On 372 real targets, quick throws averaged 5.81 receiving yards versus 5.54 for later throws. We matched the route and exact air yards, then compared each release time from 1.6 to 2.0 seconds with one exactly half a second later. The estimated gain of 0.27 yards had a 95% interval from −1.36 to +1.68.
+
+We adapted [Ghostbusters](https://github.com/lucca-ferraz/nflbigdatabowl2026) and [NFL Ghosts](https://github.com/ryurko/nfl-ghosts) to simulate both choices on the same quick targets. We estimated where the receiver and defender would be relative to each other, the chance of a catch and the yards available afterward.
+
+| Simulation on 19 quick targets | Throw now | Wait 0.5 s |
+|---|---:|---:|
+| Catch probability | 68.96% | 68.05% |
+| Expected YAC if caught | 2.40 | 2.54 |
+| Expected receiving yards per target | 5.38 | 5.40 |
+
+![The real comparison and the simulation give small differences in opposite directions. Both ranges cross zero.](figures/throw-now-or-wait.png)
+
+*Figure 6. The real comparison covers 49 receivers. The simulation covers 16 with a nearby tracked defender and a later comparison on the same route at the same depth. Lines show the middle 95% of receiver resamples for real throws and of model refits for the simulation. Differences use unrounded averages. Failed targets earn zero receiving yards.*
+
+The middle 95% of 200 model refits ranged from **0.56 yards in favor of waiting to 0.75 yards in favor of throwing now**. Only five quick targets had a tracked comparison exactly half a second later.
+
+On 64 real throws, a [simpler model](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait) using route, depth, alignment and time had smaller squared errors for catch probability and receiving yards. The simulation assumes the quarterback can still throw to the same receiver at the same depth after waiting. It cannot tell us if pressure would have prevented the pass.
 
 [Read the analysis and simulation results in the notebook](WR_Quick_Throw_Separation.ipynb)
