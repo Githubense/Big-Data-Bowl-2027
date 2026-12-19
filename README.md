@@ -128,6 +128,18 @@ Most of the drop came from which plays still qualified. Matching cushion on thos
 
 Immediate throws averaged **2.49 YAC per target versus 3.14** for later throws. When we [matched catches with catches](WR_Quick_Throw_Separation.ipynb#Matching-pre-snap-cushion), only 17 remained. They averaged **3.28 versus 7.53 YAC per catch**. Neither comparison gives a reliable reason to prefer one throw time.
 
+## Did the extra catches make up for the lower YAC?
+
+**Only when we counted throws recorded in the same frame as the break.** All seven were caught. With one frame every 0.1 seconds, we can’t tell whether the receiver finished his break before those throws.
+
+On the original 37 targets, immediate catches averaged 9.85 receiving yards. To match the later group's 6.00 yards per target, receivers needed to catch **60.9%** of the immediate throws. They caught **77.0%** after weighting. The extra completions earned 2.24 more yards through the air per target, enough to cover 0.65 fewer YAC.
+
+![Including same-frame throws gave 1.59 more yards per target. Requiring the release to come at least one frame later gave 1.81 fewer. Both intervals cross zero.](figures/catch-offset.png)
+
+*Figure 10. We matched slants at the same air yards with pre-snap cushion within half a yard. The orange mark shows the catch rate needed to tie later throws at the observed yards per immediate catch. Each row uses the same targets for catch rate and yardage within that comparison. Lines show 95% intervals from resampling receivers.*
+
+When we [removed same-frame throws and matched again](WR_Quick_Throw_Separation.ipynb#Catch-rate-and-receiving-yards), 28 targets remained. The immediate group caught 61.0% and needed 83.0% to break even. Using each play only once in the original comparison also brought the difference close to zero. We can’t recommend a release time from these results.
+
 ## Can Combine tracking tell us who gets open sooner?
 
 Only 38 targets had enough tracking to follow a likely man defender from the snap. On just **two**, the receiver went from under two yards of space to at least two yards for two straight frames by release. That leaves too few observations to predict when receivers first get free.
@@ -136,7 +148,7 @@ We tested a related question on 96 comparable throws released within two seconds
 
 ![Adding speed improved predictions in mixed-year testing and in 2025, but hurt when training on 2023 and testing on 2024. Turn data and nonlinear modeling increased error in all three tests.](figures/early-space.png)
 
-*Figure 10. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
+*Figure 11. Each target had a training example from a different receiver on the same route at the same depth. The first row adds speed to the model with traditional tests and NGS grades. Positive values mean lower prediction error. Lines show 95% intervals from resampling receivers. The middle panel reuses 2024 receivers. We had already studied 2025.*
 
 Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
 
