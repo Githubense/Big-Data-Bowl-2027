@@ -92,7 +92,7 @@ The middle 95% of 200 model refits ranged from **0.56 yards in favor of waiting 
 
 [Why only 19 quick throws?](WR_Quick_Throw_Separation.ipynb#Why-only-19-quick-throws) Of 257 quick targets, 29 had a tracked defensive back within five yards. Nineteen also had a later comparison on the same route at the same depth. Five matched the exact half-second delay.
 
-Pooling 2023–25 rookies raised those last two counts to **34 and 7**. None of the seven also matched man or zone coverage and starting cushion within half a yard. The simulation above still uses the original 19.
+Pooling 2023–25 rookies raised those last two counts to **34 and 7**. None of the seven also matched man or zone coverage and starting cushion within half a yard. The simulation above uses the original 19. The [expanded comparison](#quick-throws-across-three-seasons) includes returning receivers.
 
 On 64 real throws, a [simpler model](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait) using route, depth, alignment and time had smaller squared errors for catch probability and receiving yards. The simulation assumes the quarterback can still throw to the same receiver at the same depth after waiting. It cannot tell us if pressure would have prevented the pass.
 
@@ -190,4 +190,25 @@ We tested a related question on 96 comparable throws released within two seconds
 
 Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw_Separation.ipynb#Predicting-early-separation) in some tests and hurt when predicting 2024 from 2023. A second model, logistic regression, did pick up a small benefit in that test. By 2025, its error barely changed with speed data (0.1786 to 0.1779), and play context alone did better (0.1592). The nonlinear model lost to the simpler model in all three comparisons. We wouldn’t rank receivers on this evidence.
 
-[Read the analysis and simulation results in the notebook](WR_Quick_Throw_Separation.ipynb)
+## Quick throws across three seasons
+
+**We still found no reliable gain in catches or yards.** We compared slants, outs and hitches released 1.6–2.0 seconds after the snap with throws released half a second later.
+
+| Comparison | Quick catch rate | Later catch rate | Quick yards per target | Later yards per target |
+|---|---:|---:|---:|---:|
+| 429 quick and 338 later targets | 75.84% | 75.11% | 5.62 | 6.05 |
+| Both choices simulated on 49 quick targets | 63.89% | 62.18% | 4.92 | 4.66 |
+
+The real throws matched on route, exact air yards, season and career year. Quick throws had **0.95 yards more room at release**. On plays with a recorded starting cushion, the receiver already had **0.90 yards more room at the snap** on average. The two measurements can refer to different defenders.
+
+The simulation followed 34 receivers with a tracked defensive back within five yards. Each quick throw had a later comparison on the same route, at the same depth and in the same career year. We allowed matches across seasons. The model simulated both choices on each quick throw.
+
+![Differences in catch probability and yards per target on real and simulated throws. All six intervals include zero.](figures/expanded-timing.png)
+
+*Figure 15. Positive values favor throwing earlier. The lines show the middle 95% of 5,000 receiver resamples for real passes and 200 model refits for simulated passes. The adjusted row uses 712 targets with starting cushion and accounts for coverage, alignment, motion, down, distance and field position.*
+
+**Why we wouldn’t coach from the simulation.** Only 10 of the 49 quick throws had a tracked comparison exactly half a second later. Changing just the release time in the outcome model predicted a gain of 0.31 yards. Changing just the players’ positions predicted a loss of 0.06 yards. When we also kept the same games and defenders out of training, the overall estimate changed from **+0.25 to −0.31 yards**. A simpler model predicted catches and yards slightly better overall on 189 held-out throws.
+
+We gave each receiver equal weight before matching and checked the first 10, 20 and 40 eligible targets separately. None showed a reliable gain. Playing time still limits who we can study. The simulation included 18 of 32 receivers drafted in rounds 1–3 and only 2 of 30 undrafted receivers.
+
+[Read the expanded tests in the notebook](WR_Quick_Throw_Separation.ipynb#Quick-throws-across-three-seasons)
