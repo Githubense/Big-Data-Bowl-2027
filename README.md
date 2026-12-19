@@ -42,6 +42,16 @@ Receivers had more room on quick throws, but the quarterback may have thrown soo
 
 Matching by route and exact air yards left 436 catches. Quick throws averaged **3.57 yards after the catch** versus **3.13** on later throws. One four-yard hitch turned into an 80-yard gain. Leaving it out reduced the difference from **0.44 yards to 0.01**. The [separation test](WR_Quick_Throw_Separation.ipynb#Yards-after-the-catch) found no reliable link between extra space at release and a longer run.
 
+## Did space at the catch matter more?
+
+Only **42 catches by 21 receivers** still matched by route and depth when we required tracking for the defender closest at release. An untracked defender could have been closer at the catch.
+
+![On quick throws the gap to the tracked defender was larger at release and smaller at the catch. The YAC difference reversed after omitting one long run.](figures/catch-gap-yac.png)
+
+*Figure 3. Left, distance to the same defender through 17 quick and 25 later throws. Right, the difference in yards after the catch (YAC). Horizontal lines show 95% intervals from resampling receivers.*
+
+Each extra yard from that defender at the catch corresponded to **0.40 more YAC** overall (95% interval −0.12 to +1.23). The [catch analysis](WR_Quick_Throw_Separation.ipynb#Separation-at-the-catch) found no clear evidence of a stronger link on quick throws. Omitting one 29-yard run reversed the average YAC difference.
+
 ## Proposed simulation
 
 Adapt the [Ghostbusters](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist) simulation using plays where the quarterback waited. Compare the actual gap at release with the predicted gap to the same defender after a half-second delay. This flags plays for film review.
