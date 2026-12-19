@@ -88,7 +88,11 @@ We adapted [Ghostbusters](https://github.com/lucca-ferraz/nflbigdatabowl2026) an
 
 *Figure 6. The real comparison covers 49 receivers. The simulation covers 16 with a nearby tracked defender and a later comparison on the same route at the same depth. Lines show the middle 95% of receiver resamples for real throws and of model refits for the simulation. Differences use unrounded averages. Failed targets earn zero receiving yards.*
 
-The middle 95% of 200 model refits ranged from **0.56 yards in favor of waiting to 0.75 yards in favor of throwing now**. Only five quick targets had a tracked comparison exactly half a second later.
+The middle 95% of 200 model refits ranged from **0.56 yards in favor of waiting to 0.75 yards in favor of throwing now**.
+
+[Why only 19 quick throws?](WR_Quick_Throw_Separation.ipynb#Why-only-19-quick-throws) Of 257 quick targets, 29 had a tracked defensive back within five yards. Nineteen also had a later comparison on the same route at the same depth. Five matched the exact half-second delay.
+
+Pooling 2023–25 rookies raised those last two counts to **34 and 7**. None of the seven also matched man or zone coverage and starting cushion within half a yard. The simulation above still uses the original 19.
 
 On 64 real throws, a [simpler model](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait) using route, depth, alignment and time had smaller squared errors for catch probability and receiving yards. The simulation assumes the quarterback can still throw to the same receiver at the same depth after waiting. It cannot tell us if pressure would have prevented the pass.
 
