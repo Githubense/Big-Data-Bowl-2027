@@ -261,3 +261,26 @@ Both examples faced man coverage. Both quick comparisons faced zone. Matching co
 On seven matched quick throws with an approaching defender, the simulation estimated that throwing now instead of waiting half a second changed catch probability by −1.55 percentage points and receiving yards by −0.12 per target. Both estimates changed sign across refits. **An approaching defender is worth checking on film. We can’t recommend throwing early based on that cue alone.**
 
 [Review the matching and simulation tests](WR_Quick_Throw_Separation.ipynb#Defender-closing-versus-receiver-separation)
+
+## Can we see the passing window closing?
+
+We counted a receiver as open when the nearest tracked defensive back was at least two yards away. We followed that same defender for half a second. Two consecutive readings inside two yards counted as a closure. This measures space around the receiver. We can’t see the entire throwing lane.
+
+We used the last 0.3 seconds of movement to predict where both players would go if they kept moving in a straight line.
+
+| Targets that started open | Closures | Predicted correctly | False alarms |
+|---|---:|---:|---:|
+| 70 outs, slants and hitches | 8 | 8 | 6 |
+| 267 targets across ten route types, including the original 70 | 33 | 31 | 16 |
+
+![Gap forecasts and observed separation on two outs against man coverage](figures/window-warning.png)
+
+*Figure 19. The dotted line marks the decision. Both forecasts crossed below two yards. The actual gap stayed above two yards on the right. These plays illustrate the rule and differ in depth.*
+
+**Does the defender’s movement help?** In the wider sample, adding it reduced prediction error. Only 43 of those 267 targets had another wait with the same route, air yards, man or zone coverage and pre-snap cushion within half a yard. Just one of the 43 closed. We couldn’t verify the improvement in comparable situations. Boosted trees also failed to beat simple regression.
+
+**Should the quarterback throw on the warning?** No matched pair had a warning on both throws with release times half a second apart. Letting the forecast set a different deadline on each play gave four pairs across career years. That’s too few to estimate a change in catches or yards.
+
+We also compared 17 pairs thrown at the **same time** after the snap. Receivers with at least two yards of room averaged 8 percentage points more catches and 1.13 more yards per target. The 95% ranges included losses and gains (−30 to +43 points and −9.20 to +5.77 yards). This comparison measures room at release. It can’t tell us whether throwing earlier would have helped.
+
+[See the timing, matching and receiving results](WR_Quick_Throw_Separation.ipynb#Predicting-a-closing-window)
