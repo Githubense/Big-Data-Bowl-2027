@@ -368,3 +368,17 @@ We matched 1,056 plays involving 71 defensive backs (DBs). On 1,012 plays the pa
 A WR can also close the gap by running toward the DB. We swapped each player’s path separately to estimate the defender’s part. Tracking still didn’t help. Only 34 DBs had ten matched plays, and the nearest tracked DB could be covering someone else. We wouldn’t use this to rank prospects.
 
 [See the DB simulation, playing-time checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Defensive-backs-and-passing-windows)
+
+## Should the quarterback throw when the gap is about to shrink?
+
+The simulation warned that the receiver would lose room over the next half second on 48 of 70 outs, slants and hitches where the quarterback waited. **The gap shrank on 45 of those 48 plays.** The model missed two other losses of space.
+
+We matched route, exact air yards, man or zone coverage and pre-snap cushion within half a yard. Requiring the same career year and releases exactly half a second apart left one pair. Only the later throw had a warning. **No pair had a warning on both plays.**
+
+![The two 12-yard outs had opposite forecasts. Estimates without defender tracking were too uncertain to recommend either release time.](figures/shrinking-gap.png)
+
+*Figure 25. Left, the observed gap at the earlier decision and the simulated gap half a second later. Right, a separate model using WR movement and play context without DB tracking. Lines show 95% intervals from resampling receivers. Misses count as zero yards.*
+
+The second model agreed with the two-player warning on only 62% of comparable waits. In 20 pairs it flagged, quick throws produced 16 catches versus 17 on later throws. After weighting for receiver participation, quick throws gained 1.30 fewer yards per target. A broader timing comparison favored quick throws by 0.71 yards. Both results were too uncertain to recommend throwing earlier.
+
+[See the forecast, matching and outcome tests](WR_Quick_Throw_Separation.ipynb#Throwing-before-separation-shrinks)
