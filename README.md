@@ -552,3 +552,30 @@ We also swapped drill results between similar receivers and retrained the models
 To check playing time, we took the first ten matched outs for each of the 36 receivers who had that many, then matched them again within this group. Adding the drill to the trees with scouting data and peak speeds reduced error by just 0.0002 yd/s.
 
 [See the matched comparisons, model tests and playing-time checks](WR_Quick_Throw_Separation.ipynb#Who-approaches-NFL-cuts-faster)
+
+## Does the speed out predict separation gained after a cut?
+
+We picked the closest tracked defensive back at the turn and measured how the gap to that same player changed over the next half second. Of 1,081 rookie outs, 151 had a tracked DB within five yards at the turn. We matched slot or outside alignment and exact coverage, allowing differences of up to 0.5 yd/s in approach speed and one yard each in cut depth and pre-snap cushion.
+
+That left **33 routes from 22 WRs**. The gap grew on 13 routes and shrank on 20. The closest tracked DB could be covering another receiver. On four of the 13 gains, the WR’s own movement actually brought him closer to the defender.
+
+Across 22 distinct pairs, the WR who moved farther sideways in the Combine drill gained more separation 10 times, with one drill tie. Simply projecting each player’s last 0.3 seconds of movement forward picked the right WR **20 times**. Some routes appear in several pairs.
+
+![Actual separation gains compared with a movement projection, and error reductions from the best model](figures/out-separation.png)
+
+*Figure 34. Each dot on the left represents a route. On the right, positive values mean lower prediction error for unseen receivers. Lines show 95% intervals. The dashed line marks the minimum useful improvement of 0.05 yards.*
+
+We scored each forecast on how closely it predicted a receiver’s average gain relative to his matched peers. Lower error is better.
+
+| Forecast | Average error across WRs |
+|---|---:|
+| Project both players forward | 0.3180 yd |
+| Correct that projection with ridge regression and all inputs | 0.3365 yd |
+| Correct it with Gaussian kernel regression without speed outs | 0.3373 yd |
+| Same Gaussian model with speed outs | 0.3171 yd |
+
+**The best model barely beat the simple projection.** The drill helped that model by 0.0202 yards, but its advantage over the projection was only 0.0009 yards. Adding the drill increased error when we included returning receivers.
+
+Fifteen of 22 rookies had just one matched route. We gave each WR equal weight, but there is too little evidence to rank prospects on this result.
+
+[See the defender checks, model comparisons and sensitivity tests](WR_Quick_Throw_Separation.ipynb#Does-the-speed-out-predict-separation-gained-after-a-cut)
