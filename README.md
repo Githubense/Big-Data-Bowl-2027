@@ -526,3 +526,29 @@ The clearest difference came from knowing how fast the receiver entered the NFL 
 We refit the models 200 times per outcome, changing how much each receiver counted. Adding the drill never reached our minimum improvement of 0.4 percentage points for retention or 0.04 yd/s² for acceleration.
 
 [See the speed measurements, repeated attempts, model comparisons and playing-time checks](WR_Quick_Throw_Separation.ipynb#Who-keeps-speed-through-the-cut-and-accelerates-out)
+
+## Who approaches NFL cuts faster?
+
+We averaged speed from 0.5 to 0.3 seconds before the turn. This time we kept slow approaches because speed itself was the outcome. We compared **925 rookie outs from 71 receivers**, including 296 targets and 629 untargeted routes. Each pair matched on alignment and coverage type, with cut depth and pre-snap cushion each within one yard.
+
+The faster receiver in the Combine drill also approached the NFL cut faster **50.6% of the time**. The 95% range was 45.4% to 55.8%. Each receiver counted equally.
+
+![Approach speeds by cut depth and the changes in prediction error from boosting and adding the Combine drill](figures/out-approach.png)
+
+*Figure 33. Left, median speed and the middle 80% of routes at each depth. Right, changes in prediction error for unseen receivers. Positive values mean lower error. Lines show 95% intervals and the dashed line marks the 0.02 yd/s threshold.*
+
+| Model | Error in average speed relative to peers |
+|---|---:|
+| Ridge regression with NFL context, official tests and grades | 0.3818 yd/s |
+| Boosted trees with NFL context and the speed-out drill alone | 0.3810 yd/s |
+| Boosted trees with NFL context, scouting data and peak speeds | 0.3875 yd/s |
+| Same trees with the speed-out drill added | 0.3907 yd/s |
+| Ridge regression with all inputs | 0.4059 yd/s |
+
+**Deeper cuts were faster. The drill didn’t reliably tell us which receiver would be faster at the same depth.** The lowest error came from boosted trees using context and the drill alone. Their advantage over regression with official tests and grades was less than 0.001 yd/s and reversed in 2025.
+
+We also swapped drill results between similar receivers and retrained the models. The shuffled results matched or beat the real ones in 9 of 100 runs for the lowest-error model and 50 of 100 for the full model.
+
+To check playing time, we took the first ten matched outs for each of the 36 receivers who had that many, then matched them again within this group. Adding the drill to the trees with scouting data and peak speeds reduced error by just 0.0002 yd/s.
+
+[See the matched comparisons, model tests and playing-time checks](WR_Quick_Throw_Separation.ipynb#Who-approaches-NFL-cuts-faster)
