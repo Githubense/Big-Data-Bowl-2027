@@ -305,3 +305,25 @@ We matched different receivers at the same time after the snap, on the same rout
 **Did advanced ML win?** Boosted trees beat standard ridge regression. Once we projected both players’ paths from their current movement, the simple projection was almost as accurate as the full model. On the one-second test the errors were 74.6 and 73.9 milliseconds. Only 11 of the 29 receivers had more than one matched play. The evidence is too thin to rank receivers on this skill.
 
 [Review the Combine features, matched comparisons and model checks](WR_Quick_Throw_Separation.ipynb#Combine-tracking-and-time-open)
+
+## Who stays open longer than expected?
+
+If the WR and defender’s movement predicts 0.5 seconds of space and the WR stays open for 0.8 seconds, the receiver beat the forecast by 0.3 seconds. We tested whether Combine data could predict that difference for receivers the model had never seen.
+
+We kept the same pairs, matching route, air yards, time after the snap, man or zone and starting cushion within half a yard. Each receiver counted equally.
+
+![Predicted and observed extra time for 29 receivers](figures/extra-time.png)
+
+*Figure 21. Each bar shows one receiver’s average time above or below the NFL movement forecast. The dot shows what the Combine model predicted. Only 11 of the 29 receivers had more than one matched throw in this test.*
+
+| Prediction error for each receiver’s average | Half a second | One second |
+|---|---:|---:|
+| NFL movement alone | 18.68 ms | 75.94 ms |
+| Add a Combine correction using ridge regression | 18.50 ms | 76.64 ms |
+| Add a Combine correction using nonlinear ML | 18.46 ms | 76.63 ms |
+
+*Lower error is better. Both corrections used official tests, grades and sensors. The nonlinear model chose between boosted trees and kernel regression using training data.*
+
+**Combine tracking didn’t reliably identify who beat the forecast.** On the one-second test, advanced ML picked the right receiver in 4 of 9 pairs where the difference was at least one tracking frame. Ridge regression picked 5 of 9.
+
+[See the tests and uncertainty estimates](WR_Quick_Throw_Separation.ipynb#Time-open-beyond-the-movement-forecast)
