@@ -438,3 +438,19 @@ Only 15 receivers had throws at both timings when the window was shrinking. Addi
 **We can’t reliably rank receivers by who benefits most.** NFL-only regression predicted catches best on the 86 throws with a warning. Tracking improved the trees’ score by 0.0004, below our 0.005 threshold. It helped in the 2024 test and hurt in 2025. The simulation assumes the same pass remains possible after waiting.
 
 [See the receiver comparisons, movement simulations and 100 shuffled-profile tests](WR_Quick_Throw_Separation.ipynb#Can-Combine-tracking-identify-who-benefits-most)
+
+## Do WR route drills tell us who benefits from throwing early?
+
+We replaced peak speed with the time each receiver took to start his turn and his speed entering it. We matched slants and outs to their Combine drills. The Combine has no hitch drill, so we used curls as a proxy and repeated the test without hitches.
+
+![Speed through the turn for three Combine drills and catch prediction error for five models](figures/route-drills.png)
+
+*Figure 29. Left, average speed around the first sustained turn, with equal weight per receiver. Right, prediction error on 86 real throws where the model expected separation to shrink. Lower is better.*
+
+Route drills increased catch prediction error from 0.16635 to 0.17155 in boosted trees. Without hitches, the drills improved the score by 0.0007, short of the 0.005 threshold. The model using official measurements and grades alone did better on that subset.
+
+Only 12 receivers had both release timings on the same route. Switching to drills increased the error in their catch-rate differences by 1.21 percentage points. Yardage error fell by just 0.015 yards per target.
+
+**The simulation still favored throwing now by 0.85 yards per target. We couldn’t reliably identify which receivers benefit most.** In 92 of 100 tests, shuffled drill profiles matched or beat the real profiles.
+
+[See the route matching, model comparisons and simulation checks](WR_Quick_Throw_Separation.ipynb#Can-route-drills-predict-who-gains-from-a-quicker-release)
