@@ -418,3 +418,23 @@ All 200 full refits favored throwing now. On the same 32 throws, restricting the
 Boosted trees scored better on the 41 quick throws alone. Across all 86 throws with a warning, segmented regression beat both the trees and the blend. The blend also lost to regression in both season tests.
 
 [See the catch model and simulation checks](WR_Quick_Throw_Separation.ipynb#Retesting-the-catch-model-on-shrinking-windows)
+
+## Can Combine tracking identify who benefits most?
+
+The simulation still favored throwing now on 41 quick throws. Adding each receiver’s Gauntlet and 40-yard dash speeds barely changed who appeared to benefit.
+
+| Model | Catch prediction error on 86 real throws ↓ | Simulated catch advantage | Simulated yards gained per target |
+|---|---:|---:|---:|
+| NFL-only segmented regression | 0.1631 | +13.56 points | +0.95 |
+| Boosted trees with official tests and grades | 0.1667 | +12.53 points | +0.85 |
+| Same trees with Combine tracking | 0.1663 | +12.30 points | +0.83 |
+
+![The sensor gains in catch prediction were uncertain. Most receivers’ estimated timing benefits barely changed.](figures/combine-timing.png)
+
+*Figure 28. Left, changes in Brier error with 95% intervals from resampling receivers. Right, each receiver’s change in simulated catch advantage when the boosted model uses his own speeds instead of training averages. The median absolute change was 0.33 percentage points.*
+
+Only 15 receivers had throws at both timings when the window was shrinking. Adding tracking reduced the error in their catch-rate differences by 0.14 percentage points and increased yardage error by 0.03 yards. No pair for the same receiver matched route, air yards, coverage and cushion.
+
+**We can’t reliably rank receivers by who benefits most.** NFL-only regression predicted catches best on the 86 throws with a warning. Tracking improved the trees’ score by 0.0004, below our 0.005 threshold. It helped in the 2024 test and hurt in 2025. The simulation assumes the same pass remains possible after waiting.
+
+[See the receiver comparisons, movement simulations and 100 shuffled-profile tests](WR_Quick_Throw_Separation.ipynb#Can-Combine-tracking-identify-who-benefits-most)
