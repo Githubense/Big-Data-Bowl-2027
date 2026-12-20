@@ -474,3 +474,28 @@ We measured 2,208 regular-season outs by 78 receivers, including 771 targets and
 A deeper cut may reflect the play call. The data do not identify the assigned depth, so these estimates cannot grade whether the receiver ran the route correctly.
 
 [See the route measurements, model comparisons and playing-time checks](WR_Quick_Throw_Separation.ipynb#Do-speed-outs-transfer-to-NFL-routes)
+
+## Who moves farther after a comparable cut?
+
+We matched **925 rookie outs by 71 receivers** across different games. Each comparison used the same slot or outside alignment and coverage type. Cut depth and pre-snap cushion each had to be within one yard. We included 296 targets and 629 routes where the pass went elsewhere.
+
+We measured sideways movement in the first half second after the cut. The receiver who moved farther at the Combine also moved farther in **52.2%** of matched NFL comparisons, with an average advantage of **0.002 yards**. The 95% range was 46.3% to 58.1%, giving each receiver equal weight and counting ties as half a win.
+
+On individual comparisons, ridge regression picked the receiver who moved farther 53.7% of the time. Boosted trees reached 61.5% without speed outs and 61.7% with them.
+
+![Combine and NFL movement ranks for 71 receivers and the change in error for the full model](figures/matched-outs.png)
+
+*Figure 31. Each point is one receiver. NFL rank uses his average distance above or below matched peers. On the right, positive values mean the full model made smaller errors. Lines show 95% intervals from resampling receivers. The dashed line marks our 0.05-yard threshold.*
+
+| Model | Average error in a receiver’s difference from peers |
+|---|---:|
+| Ridge regression with all inputs | 0.1380 yd |
+| Boosted trees with all inputs | 0.1260 yd |
+| Boosted trees without the speed-out drill | 0.1225 yd |
+| Boosted trees with NFL context, official tests and grades | 0.1194 yd |
+
+**Across each receiver’s routes, the drill helped identify two more receivers as above or below their peers, but the distance estimates got worse.** It corrected six calls and spoiled four, going from 47 to 49 correct out of 71. Boosting’s 0.012-yard gain over regression fell short of our threshold.
+
+When we matched targets only with other targets, adding the drill raised error by 0.0075 yards. On untargeted routes it lowered error by 0.0030 yards. Neither result supports using the drill to rank receivers.
+
+[See the matching, model tests and playing-time checks](WR_Quick_Throw_Separation.ipynb#Which-receivers-move-farther-after-comparable-cuts)
