@@ -454,3 +454,23 @@ Only 12 receivers had both release timings on the same route. Switching to drill
 **The simulation still favored throwing now by 0.85 yards per target. We couldn’t reliably identify which receivers benefit most.** In 92 of 100 tests, shuffled drill profiles matched or beat the real profiles.
 
 [See the route matching, model comparisons and simulation checks](WR_Quick_Throw_Separation.ipynb#Can-route-drills-predict-who-gains-from-a-quicker-release)
+
+## Do Combine speed outs predict NFL route execution?
+
+We measured 2,208 regular-season outs by 78 receivers, including 771 targets and 1,437 untargeted routes. We measured cut depth from the line of scrimmage and lateral movement toward the sideline during the next half second.
+
+![Median NFL out route and the change in prediction error after adding Combine speed-out mechanics](figures/out-execution.png)
+
+*Figure 30. Left, the median path across 1,112 rookie outs, aligned at the turn. Right, changes in prediction error on receivers held out of training. Lines show 95% intervals from resampling receivers. The dashed line marks the 0.05-yard improvement threshold.*
+
+| Rookie prediction model | Cut depth error | Lateral error |
+|---|---:|---:|
+| Ridge regression with scouting data and speed-out mechanics | 3.5580 yd | 0.2991 yd |
+| Boosted trees with the same inputs | 3.4845 yd | 0.2791 yd |
+| Boosted trees with snap context alone | 3.3768 yd | 0.2797 yd |
+
+**Boosting beat regression on lateral movement. The drill added little.** Adding only the drill to snap context increased both errors. When we retrained on the first ten measurable routes for each of 38 rookies, snap context alone beat the full scouting model on both outcomes. We found no reliable gain from speed outs on either targeted or untargeted routes.
+
+A deeper cut may reflect the play call. The data do not identify the assigned depth, so these estimates cannot grade whether the receiver ran the route correctly.
+
+[See the route measurements, model comparisons and playing-time checks](WR_Quick_Throw_Separation.ipynb#Do-speed-outs-transfer-to-NFL-routes)
