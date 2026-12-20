@@ -382,3 +382,20 @@ We matched route, exact air yards, man or zone coverage and pre-snap cushion wit
 The second model agreed with the two-player warning on only 62% of comparable waits. In 20 pairs it flagged, quick throws produced 16 catches versus 17 on later throws. After weighting for receiver participation, quick throws gained 1.30 fewer yards per target. A broader timing comparison favored quick throws by 0.71 yards. Both results were too uncertain to recommend throwing earlier.
 
 [See the forecast, matching and outcome tests](WR_Quick_Throw_Separation.ipynb#Throwing-before-separation-shrinks)
+
+## What if the quarterback waited on those same quick throws?
+
+The model warned that the receiver would lose separation on 41 quick throws to 26 WRs. We replayed each one twice, keeping the same receiver, route, air yards, coverage and starting cushion. We let both players move during the wait and while the ball was in the air.
+
+| Model estimate | Throw now | Wait 0.5 s | Gain from throwing now |
+|---|---:|---:|---:|
+| Catch probability | 68.25% | 65.63% | +2.62 percentage points |
+| Receiving yards per target | 5.13 | 4.94 | +0.19 yards |
+
+![The simulation favored throwing immediately but underestimated the observed quick catch rate by 17 percentage points.](figures/warning-replay.png)
+
+*Figure 26. Left, the estimated gains and the middle 97.5% of 200 refits. Right, predictions for the actual quick throws compared with their recorded outcomes. Each receiver has equal weight. Incomplete passes earn zero yards.*
+
+**The simulation favors throwing now. We still can’t recommend a timing rule.** The model predicted a 68% catch rate on the quick throws. Receivers actually caught 36 of 41, or 85% after weighting. That error is much larger than the estimated benefit. The yardage range included a small loss, and in nearly half the simulated waits the receiver had already run more than a yard past the original target depth by release.
+
+[See the paired simulations, checks against real throws and uncertainty estimates](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait-on-a-warning)
