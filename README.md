@@ -327,3 +327,28 @@ We kept the same pairs, matching route, air yards, time after the snap, man or z
 **Combine tracking didn’t reliably identify who beat the forecast.** On the one-second test, advanced ML picked the right receiver in 4 of 9 pairs where the difference was at least one tracking frame. Ridge regression picked 5 of 9.
 
 [See the tests and uncertainty estimates](WR_Quick_Throw_Separation.ipynb#Time-open-beyond-the-movement-forecast)
+
+## What changes when the pass goes to someone else?
+
+We kept the original targeted pairs. For untargeted WRs, the recorded air yards belong to a teammate. We matched those routes separately using the WR’s depth at the decision, within half a yard. The route, time after the snap and coverage had to match, with starting cushion within half a yard.
+
+| Time observed | Targeted routes | Untargeted routes | WRs | WRs with repeat observations |
+|---|---:|---:|---:|---:|
+| Half a second | 90 | 1,682 | 77 | 73 |
+| One second | 44 | 1,074 | 72 | 68 |
+
+We simulated how each WR and defender might move together, then compared the forecasts with their actual paths. Each route had 512 simulated paths in each of two tests that held out the receiver.
+
+![Simulated gaps and observed movement on two untargeted routes](figures/untargeted-paths.png)
+
+*Figure 22. The shaded area covers the middle 80% of simulated gaps at each instant. A closure needs two consecutive readings below two yards. The corner route crossed the line only on its last reading. The go route closed after 0.7 seconds.*
+
+**The simulation improved the route forecast.** Over one second, prediction error fell from 119.00 milliseconds with ridge regression to 104.29 with simulation. The 14.71 ms improvement fell below our 20 ms research target.
+
+![Errors forecasting individual routes and average time open for each receiver](figures/untargeted-results.png)
+
+*Figure 23. The left chart scores each route. The right chart averages each WR’s results before scoring. All models give each receiver equal weight. Lower bars mean smaller errors.*
+
+**Combine tracking didn’t identify who consistently beat the forecast.** Receiver rankings on alternating sets of routes had a correlation of 0.07. Among 155 pairs where receivers differed by at least 0.1 seconds beyond expectation, advanced ML picked the right WR 73 times (47%). Ridge regression picked 82 (53%).
+
+[See the simulations, matching and receiver tests](WR_Quick_Throw_Separation.ipynb#Including-untargeted-routes)
