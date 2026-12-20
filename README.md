@@ -399,3 +399,22 @@ The model warned that the receiver would lose separation on 41 quick throws to 2
 **The simulation favors throwing now. We still can’t recommend a timing rule.** The model predicted a 68% catch rate on the quick throws. Receivers actually caught 36 of 41, or 85% after weighting. That error is much larger than the estimated benefit. The yardage range included a small loss, and in nearly half the simulated waits the receiver had already run more than a yard past the original target depth by release.
 
 [See the paired simulations, checks against real throws and uncertainty estimates](WR_Quick_Throw_Separation.ipynb#Throw-now-or-wait-on-a-warning)
+
+## Does a better catch model change the result?
+
+We retrained on a pool of 1,968 throws using receiver movement and defender distance at release. On the same 41 quick throws, logistic regression still favored throwing now.
+
+| Estimate | Throw now | Wait 0.5 s | Difference |
+|---|---:|---:|---:|
+| Catch probability | 75.8% | 64.9% | +10.9 percentage points |
+| Receiving yards per target | 5.72 | 4.98 | +0.75 yards |
+
+![The advanced model nearly tied segmented regression. Excluding delayed paths beyond the target reduced the estimated advantage.](figures/catch-replay.png)
+
+*Figure 27. Left, catch prediction error on 125 throws to held-out receivers. Right, the same 32 quick throws before and after excluding delayed paths where the receiver ran more than a yard past the target depth. Each receiver has equal weight. Differences use unrounded estimates.*
+
+All 200 full refits favored throwing now. On the same 32 throws, restricting the paths cut the estimated gain from 0.70 to 0.32 yards per target. The model still underestimated the quick catch rate by 9.4 points. No later throw matched all conditions. **The simulation favors throwing now, but it can’t prove waiting costs yards.**
+
+Boosted trees scored better on the 41 quick throws alone. Across all 86 throws with a warning, segmented regression beat both the trees and the blend. The blend also lost to regression in both season tests.
+
+[See the catch model and simulation checks](WR_Quick_Throw_Separation.ipynb#Retesting-the-catch-model-on-shrinking-windows)
