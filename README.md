@@ -352,3 +352,19 @@ We simulated how each WR and defender might move together, then compared the for
 **Combine tracking didn’t identify who consistently beat the forecast.** Receiver rankings on alternating sets of routes had a correlation of 0.07. Among 155 pairs where receivers differed by at least 0.1 seconds beyond expectation, advanced ML picked the right WR 73 times (47%). Ridge regression picked 82 (53%).
 
 [See the simulations, matching and receiver tests](WR_Quick_Throw_Separation.ipynb#Including-untargeted-routes)
+
+## Can Combine tracking identify DBs who close the window faster?
+
+We matched 1,056 plays involving 71 defensive backs (DBs). On 1,012 plays the pass went to someone else. We held out each DB, simulated the next second and measured how much earlier or later the gap closed than expected.
+
+![Forecast errors for individual plays and each defensive back’s average time relative to the simulation](figures/db-window.png)
+
+*Figure 24. The left chart uses NFL movement to predict the play. The right chart tests whether Combine data helps predict who beats that forecast. Both ML models use official tests, grades and drill participation. Only one uses measured drill speeds. Lower error is better.*
+
+**The simulation helped predict the play.** Error fell from 104.90 milliseconds with ridge regression to 77.80 with simulation. A stronger comparison, tuned boosted trees, came closer at 86.84 ms.
+
+**The sensors didn’t improve the DB predictions.** Error rose from 37.19 to 37.26 ms. Of 146 matched pairs where the DBs differed by at least a tenth of a second beyond expectation, the model picked the faster DB 83 times without sensor values and 77 times with them.
+
+A WR can also close the gap by running toward the DB. We swapped each player’s path separately to estimate the defender’s part. Tracking still didn’t help. Only 34 DBs had ten matched plays, and the nearest tracked DB could be covering someone else. We wouldn’t use this to rank prospects.
+
+[See the DB simulation, playing-time checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Defensive-backs-and-passing-windows)
