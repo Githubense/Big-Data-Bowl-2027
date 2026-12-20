@@ -499,3 +499,30 @@ On individual comparisons, ridge regression picked the receiver who moved farthe
 When we matched targets only with other targets, adding the drill raised error by 0.0075 yards. On untargeted routes it lowered error by 0.0030 yards. Neither result supports using the drill to rank receivers.
 
 [See the matching, model tests and playing-time checks](WR_Quick_Throw_Separation.ipynb#Which-receivers-move-farther-after-comparable-cuts)
+
+## Who keeps speed through the cut and accelerates out?
+
+We used the same alignment, coverage, depth and cushion matches. We required an approach speed of at least 2 yards per second because a very slow start can inflate the percentage of speed retained. That left **869 rookie outs by 71 receivers**, including 281 targets and 588 untargeted routes.
+
+We compared each receiver’s speed at the turn with his approach speed, then measured how much speed he gained or lost over the next half second. The better Combine result picked the receiver who retained more speed **50.3%** of the time and the one who accelerated faster **51.5%** of the time.
+
+![Speed before and after the turn and changes in receiver prediction error](figures/out-speed.png)
+
+*Figure 32. Left, average speed around the turn, with equal weight per receiver in each group. Right, the full boosted model’s improvement over three alternatives. Lines show 95% intervals from resampling receivers. The dashed lines mark our minimum useful gains.*
+
+| Model | Retention error in percentage points | Acceleration error in yd/s² |
+|---|---:|---:|
+| Ridge regression with NFL context and movement only | 1.651 | 0.378 |
+| Ridge regression with all inputs | 1.956 | 0.483 |
+| Boosted trees without the speed-out drill | 1.787 | 0.431 |
+| Boosted trees with all inputs | 1.853 | 0.438 |
+
+Each error measures how far the model missed a receiver’s average difference from comparable peers. Both receivers in every comparison stayed out of training.
+
+**The simpler NFL-only regression beat the full boosted model on both measures.** Boosting improved on regression when both used every input, but adding the speed-out drill made the trees less accurate. The drill’s acceleration measurement also varied considerably between attempts.
+
+The clearest difference came from knowing how fast the receiver entered the NFL cut. Removing approach speed and its recent change raised the NFL regression’s retention error from 1.65 to 3.91 points. When we required entry speeds within 0.5 yd/s, the drill still offered no reliable improvement across 651 routes.
+
+We refit the models 200 times per outcome, changing how much each receiver counted. Adding the drill never reached our minimum improvement of 0.4 percentage points for retention or 0.04 yd/s² for acceleration.
+
+[See the speed measurements, repeated attempts, model comparisons and playing-time checks](WR_Quick_Throw_Separation.ipynb#Who-keeps-speed-through-the-cut-and-accelerates-out)
