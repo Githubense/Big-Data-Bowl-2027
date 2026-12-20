@@ -284,3 +284,24 @@ We used the last 0.3 seconds of movement to predict where both players would go 
 We also compared 17 pairs thrown at the **same time** after the snap. Receivers with at least two yards of room averaged 8 percentage points more catches and 1.13 more yards per target. The 95% ranges included losses and gains (−30 to +43 points and −9.20 to +5.77 yards). This comparison measures room at release. It can’t tell us whether throwing earlier would have helped.
 
 [See the timing, matching and receiving results](WR_Quick_Throw_Separation.ipynb#Predicting-a-closing-window)
+
+## Does Combine tracking tell us which WR stays open longer?
+
+We matched different receivers at the same time after the snap, on the same route, air yards and man or zone coverage, with starting cushion within half a yard. Both started open. We followed each defender until the gap stayed below two yards for two frames or the observation ended. No throw appears twice within a test.
+
+| Time observed | Matched pairs | WRs | Pairs with different durations | Correct picks without Combine tracking | Correct picks with Combine tracking |
+|---|---:|---:|---:|---:|---:|
+| Half a second | 45 | 44 | 9 | 9 of 9 | 9 of 9 |
+| One second | 22 | 29 | 15 | 14 of 15 | 14 of 15 |
+
+*Both boosted models used NFL movement, official Combine results and prospect grades. Each comparison held out both receivers. Only pairs with different observed durations have a winner. The two tests can share plays.*
+
+**Could a scout use the Combine alone?** Adding sensor data to the pre-draft model did not improve its predictions. The faster receiver in the Gauntlet stayed open longer in 3 of 9 and 8 of 15 comparisons.
+
+![Change in prediction error after adding Combine tracking at two observation lengths](figures/combine-window.png)
+
+*Figure 20. Each receiver gets equal weight. Points show the change in prediction error for the receiver’s average time open. Lines show 95% intervals from resampling receivers with the predictions held fixed. We chose 20 milliseconds as a research target.*
+
+**Did advanced ML win?** Boosted trees beat standard ridge regression. Once we projected both players’ paths from their current movement, the simple projection was almost as accurate as the full model. On the one-second test the errors were 74.6 and 73.9 milliseconds. Only 11 of the 29 receivers had more than one matched play. The evidence is too thin to rank receivers on this skill.
+
+[Review the Combine features, matched comparisons and model checks](WR_Quick_Throw_Separation.ipynb#Combine-tracking-and-time-open)
