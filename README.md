@@ -579,3 +579,27 @@ We scored each forecast on how closely it predicted a receiver’s average gain 
 Fifteen of 22 rookies had just one matched route. We gave each WR equal weight, but there is too little evidence to rank prospects on this result.
 
 [See the defender checks, model comparisons and sensitivity tests](WR_Quick_Throw_Separation.ipynb#Does-the-speed-out-predict-separation-gained-after-a-cut)
+
+## When will the passing window close?
+
+At 1.5 seconds after the snap, could we predict when a WR’s separation would first fall below two yards? We followed the nearest tracked DB at that moment, starting two to five yards away, until the throw or one second later. Two readings in a row below two yards counted as a closure. The deadline was the last frame before those readings.
+
+Of 826 rookie routes, 505 had a full second to observe. The QB targeted the receiver on 85 and threw elsewhere on 420. On shorter plays we stopped measuring at release. We held out entire receivers and shared plays and gave each of the 65 WRs in the main test equal weight. All three seasons had already been studied.
+
+![Two real corner routes show an accurate forecast on the left and a late one on the right](figures/deadline-examples.png)
+
+*Figure 35. The circle marks the last open frame. The dotted line marks the NFL-only simulation’s forecast. The receiver on the left got open again. On the right the predicted deadline came 0.2 seconds too late.*
+
+**The NFL-only simulation had the lowest timing error.** It beat the straight-line projection by 22 ms and a simple regression using that projection by 13 ms. Our minimum useful improvement was 20 ms against the strongest simpler alternative.
+
+![Timing errors and the effect of adding tracking to the same model](figures/deadline-models.png)
+
+*Figure 36. Left, lower timing error is better. Right, the change from adding Combine tracking to models that already knew the official results and prospect grades. The lines show 95% intervals from resampling receivers.*
+
+Adding Combine tracking increased error by 0.26 ms in the simulation and 0.21 ms in boosted trees. The simulation's 95% interval ranged from 1.57 ms worse to 1.21 ms better. Neither model showed a reliable benefit from drill data.
+
+**Could a QB act on the warning?** Of 190 actual closures, the NFL-only simulation predicted a deadline on time in 109 (57%), predicted one too late in 43 and missed 38. Only 84 calls gave at least 0.1 seconds of advance notice. The straight-line projection made more timely calls (119) but also more false alarms (33 versus 27).
+
+No real target pair matched the predicted deadline, route, air yards, coverage and starting cushion with one throw on each side of that deadline. We can use this to select film for review. We can’t establish that throwing before the gap closes improves catches or yards.
+
+[See the forecasts, simulations, matching and playing-time checks](WR_Quick_Throw_Separation.ipynb#When-will-the-passing-window-close)
