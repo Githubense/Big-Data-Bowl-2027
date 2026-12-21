@@ -603,3 +603,31 @@ Adding Combine tracking increased error by 0.26 ms in the simulation and 0.21 ms
 No real target pair matched the predicted deadline, route, air yards, coverage and starting cushion with one throw on each side of that deadline. We can use this to select film for review. We can’t establish that throwing before the gap closes improves catches or yards.
 
 [See the forecasts, simulations, matching and playing-time checks](WR_Quick_Throw_Separation.ipynb#When-will-the-passing-window-close)
+
+## Can a WR reopen the passing window?
+
+The earlier 33 of 158 counted **routes**, with different amounts of time left to get open. Following each loss for half a second, including some beyond the original cutoff, gave 30 reopenings in 174 routes.
+
+We then looked for the first loss of separation between 1.3 and 3 seconds after the snap. We started the clock after two readings inside two yards of the same tracked DB. A return to at least two yards for two consecutive readings counted as a reopening. We stopped at release.
+
+| Rookie routes with a full half second | Reopened | Rate |
+|---|---:|---:|
+| Targeted | 11 of 62 | 17.7% |
+| Untargeted | 60 of 331 | 18.1% |
+| All | 71 of 393 | 18.1% |
+
+![Two crossing routes that reopened, one anticipated by the straight-line forecast and one missed](figures/reopen-examples.png)
+
+*Figure 37. The dotted vertical line marks the forecast. Orange shows where the gap would go if both players kept moving straight. The circle marks the second open reading.*
+
+**Much of the answer was visible in the play.** Continuing both players' movement in a straight line predicted 57 of 71 reopenings, with five false alarms. The defender's movement accounted for more of the widening gap on 29 of 71. Other defenders may be missing from the tracking.
+
+![Receiver forecast errors and how much adding Combine sensors helped](figures/reopen-models.png)
+
+*Figure 38. Left, lower error means a better estimate of each WR's reopening rate. Right, the gain from adding Combine sensor measurements after official tests and grades. The horizontal lines on the right show 95% intervals from resampling receivers.*
+
+**Combine tracking didn't reliably identify which WRs would get open again.** It improved the boosted model's error by 0.0011, below our 0.005 threshold. It hurt in both year-to-year tests. Boosting had the lowest average squared error for WR rates, but its advantage over simple regression was too small to qualify.
+
+We gave each of the 63 receivers equal weight. Only 19 had ten opportunities. Among 36 with observations in consecutive seasons, higher rookie rates didn't carry over consistently. This can help pick plays for film review. We wouldn't use it to rank prospects or tell a QB to wait.
+
+[See the models, simulation and playing-time checks](WR_Quick_Throw_Separation.ipynb#Can-a-WR-reopen-the-passing-window)
