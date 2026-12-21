@@ -4,7 +4,7 @@
 
 A quick throw may take advantage of a brief opening. Would the receiver still be open half a second later?
 
-[Completion study](#do-earlier-throws-cause-more-completions) · [Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
+[Five-yard test](#is-five-yards-a-reason-to-throw-early) · [Completion study](#do-earlier-throws-cause-more-completions) · [Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
 
 ## What we found
 
@@ -748,3 +748,19 @@ After balancing the recorded conditions, early throws traveled **3.7 air yards**
 **Did the models improve?** Boosted trees using only NFL information had the lowest average prediction error. On 1,072 passes to the selected receiver, they beat simple regression by 0.0071 Brier points. That promising result missed our statistical standard after checking multiple models. Adding Combine tracking did not reliably help.
 
 [Methods, simulations and full results](WR_Quick_Throw_Separation.ipynb#Do-earlier-passes-cause-more-completions)
+
+## Is five yards a reason to throw early?
+
+Five-yard passes made up **16.6% of early throws and 11.1% of later throws**. Longer throws also differed. Only 6.1% of early passes traveled more than ten air yards, versus 24.4% of later passes.
+
+![Early passes more often traveled five yards. Completion rates at that distance were 78.8% early and 73.6% later.](figures/five-yard-passes.png)
+
+*Figure 46. Left, each point uses all 1,962 early or 3,389 later attempts as its denominator. Only depths from 0 to 12 are shown. Right, catches on the 700 passes that traveled exactly five yards. Early means 1.6–2.0 seconds after the snap and later means 2.1–2.5.*
+
+**Did the early throws work better?** At five air yards, the observed difference was +5.2 completion points. The 95% range ran from −1.0 to +11.1 points. Comparing similar plays still left room for either a loss or a gain.
+
+**Where was the receiver?** On 108 completed five-yard passes to the tracked WR with arrival data, his median depth was 2.22 yards at 1.5 seconds, 3.97 at release and 5.02 at arrival.
+
+**Could a QB use this on the field?** We found 1,832 plays with a tracked rookie WR 4–6 yards downfield at 1.5 seconds. A model that encouraged earlier releases estimated 2.16 more team completions per 100 plays and 0.02 extra yards per play. The same change estimated 2.38 more completions elsewhere. Five yards did not stand out as a reason to speed up the throw.
+
+[See the timing comparisons and uncertainty checks](WR_Quick_Throw_Separation.ipynb#Is-five-yards-a-reason-to-throw-early)
