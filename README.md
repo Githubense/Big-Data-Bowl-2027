@@ -661,3 +661,27 @@ Adding Combine sensors on top of tests and grades reduced average error for 14 o
 Including untargeted routes helped predict actual targets by about 0.01 yards. These forecasts describe routes while the QB held the ball. They cannot tell us what would have happened after delaying a quick throw.
 
 [See the path simulations, full speed-out comparison and validation](WR_Quick_Throw_Separation.ipynb#Do-Combine-mechanics-improve-the-predicted-WR-path)
+
+## WR separation above expectation
+
+Can a receiver consistently create more room than we expect? We adapted the [SLIME method from Ghostbusters](https://github.com/lucca-ferraz/nflbigdatabowl2026/blob/main/code/catch_prob_over_cde.R) to measure separation in yards.
+
+We picked the nearest tracked defensive back within five yards at 1.5 seconds after the snap. At 2 seconds, we compared the actual gap with the average gap to simulated defenders. On the first hitch below, the WR had 3.03 yards of space. The model expected 2.58. His route scored **+0.45 yards**.
+
+![On two hitches against man coverage, the receiver had 0.45 yards more space than expected on one and 0.33 less on the other.](figures/sae-examples.png)
+
+*Figure 41. Both replays keep the real WR path. Hollow markers show starting positions. Gray dots show possible defender positions at 2 seconds. These examples illustrate the calculation. The closest tracked defender may have a different assignment.*
+
+**Did the score carry over?** We tested 1,277 rookie routes from 73 WRs, including 238 targets and 1,039 routes where the pass went elsewhere. The defender replay scores had almost no correlation between the first and second halves of the season (0.01). Adding the early replay score to a later forecast reduced error by just 0.00025 yards.
+
+We also tried predicting both players from their movement at 1.5 seconds. We estimated separate receiver and defender effects and gave less weight to a WR’s early score when he had few routes.
+
+![Change in later separation error from the early receiver score, nonlinear model and Combine tracking. Every estimate falls below the required 0.05-yard improvement.](figures/sae-models.png)
+
+*Figure 42. Each of 50 WRs counted equally. We used weeks 1–9 to score them and 717 later routes to test them. The sensor comparison adds dash, Gauntlet and speed-out tracking to official tests and grades. The intervals resample receivers. The dashed line marks our minimum useful gain.*
+
+**Advanced ML didn’t beat simple regression.** Error in each WR’s average later separation was 0.0683 yards with the nonlinear model and 0.0682 with ridge regression. Removing the Combine sensors improved the nonlinear model to 0.0644. On targets alone, sensors helped by 0.0072 yards, but the 95% interval ran from −0.0104 to +0.0267.
+
+**Playing time matters.** Only 3 of 30 undrafted WRs appeared in both periods, compared with 25 of 32 early picks. Adjusting for who played and checking the first 10, 20 and 40 routes did not establish a useful gain. We’d use the replay to pick plays for film review. The evidence is too weak to rank receivers or tell a QB when to throw.
+
+[See the simulations, WR scores and validation](WR_Quick_Throw_Separation.ipynb#WR-separation-above-expectation)
