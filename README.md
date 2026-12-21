@@ -4,6 +4,8 @@
 
 A quick throw may take advantage of a brief opening. Would the receiver still be open half a second later?
 
+[How to test whether throwing sooner helps](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
+
 ## What we found
 
 **1. Receivers had 0.57 yards more room on quick throws.** Average separation at release was 3.82 yards on quick throws and 3.24 on later throws. Outs showed the largest difference (1.02 yards).
@@ -36,7 +38,7 @@ After accounting for how often each receiver played, the average starting gap wa
 
 With extra space at the snap, intended receivers had more room at release on **75 of 96 plays (78.1%)**. Without that head start, they did on **31 of 70 (44.3%)**.
 
-Receivers had more room on quick throws, but the quarterback may have thrown sooner because he saw an opening. We can’t tell whether throwing earlier created that room or led to more catches or yards.
+The QB may have thrown sooner because he saw an opening. To test whether he used it well, we need to compare what happens from the same point in the play. Waiting could mean a sack, a scramble or a completion to someone else. Comparing only passes to the original WR leaves those possibilities out.
 
 ## Did receivers gain more yards after the catch?
 
