@@ -2,7 +2,7 @@
 
 **Decision for a coach** — When a receiver has space and the defender is closing, should the QB release now or let the play develop for another half second?
 
-**Status** — The sample audit is complete. The policy comparisons and practice experiment below are proposed. All three NFL seasons have been explored. No new treatment effect has been estimated.
+**Study status** — The [timing study](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) ran on the supplied regular-season data. The text below preserves the original design. The overall comparison passed the receiver counts and retained important imbalances. The warning subgroup failed the receiver-count screen. All seasons were previously explored. A randomized practice experiment remains outside the available data.
 
 ## What we know
 
@@ -95,12 +95,10 @@ Keep ML results in their own corrected family. Retain the 0.005 Brier improvemen
 
 **Power check.** An illustrative balanced experiment with independent repetitions, two-sided Bonferroni control for two outcomes and 80% power per outcome would require about **11,882 repetitions per arm** to detect a two-point completion gain at 50% baseline, or **29,640 per arm** to detect 0.25 yards using the rookie sample’s 9.87-yard standard deviation. This detects a difference from zero. Certifying a minimum useful gain is harder. These figures are not the power of the NFL study. Start with a pilot to measure paired differences, compliance and within-team correlation, then simulate sample size for the actual blocked design. A small practice session can validate the measurement and estimate larger effects.
 
-## Execution order
+## Implementation record
 
-1. **Done** — Rebuild the opportunity counts, verify team outcomes, audit timing support and calculate planning precision. See the [executable sample audit](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards) in the notebook.
-2. **Next** — Lock the protocol. Build the play history and action tables, attach a predecision warning, run leakage and overlap checks, and publish a stop or proceed decision before outcomes.
-3. **If supported** — Estimate the real-play timing contrasts, test the warning interaction and run selection, transfer and falsification checks. Report the incremental policy separately.
-4. **Then** — Validate the competing simulations, advanced ML and Combine ablations on the same splits. Publish calibration plots and a table of effect sizes, intervals, sample sizes and failure reasons in the notebook.
-5. **External validation** — Design the randomized practice pilot with a team. Keep future practice observations separate from the competition-only analysis.
+- **Completed** — Rebuilt the five decision clocks, estimated the chance of release, developed a predecision warning and checked support before comparing outcomes. The exact warning comparison stops at counts and uncertainty ranges. No receiver-specific timing effect qualifies.
+- **Completed as retrospective diagnostics** — Weighted timing comparisons, backward regression, simulations allowing the target to change, separate early-release policies, exposure and sensitivity analyses, and the advanced ML and Combine benchmarks. The [notebook](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) records the assumptions, results and failed tests. [Read the football summary](README.md#does-throwing-earlier-help-the-offense).
+- **Still external** — A randomized practice study and an untouched season. These would need new observations and have not been run.
 
 Causal interpretation requires that each action is well defined, that comparable histories support both choices and that no unmeasured factor drives both the choice and outcome. The last assumption is particularly doubtful here. No result from this sample can establish that earlier throws improve every play.

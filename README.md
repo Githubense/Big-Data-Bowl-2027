@@ -4,7 +4,7 @@
 
 A quick throw may take advantage of a brief opening. Would the receiver still be open half a second later?
 
-[How to test whether throwing sooner helps](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
+[Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
 
 ## What we found
 
@@ -687,3 +687,40 @@ We also tried predicting both players from their movement at 1.5 seconds. We est
 **Playing time matters.** Only 3 of 30 undrafted WRs appeared in both periods, compared with 25 of 32 early picks. Adjusting for who played and checking the first 10, 20 and 40 routes did not establish a useful gain. We’d use the replay to pick plays for film review. The evidence is too weak to rank receivers or tell a QB when to throw.
 
 [See the simulations, WR scores and validation](WR_Quick_Throw_Separation.ipynb#WR-separation-above-expectation)
+
+## Does throwing earlier help the offense?
+
+**Earlier passes were completed more often. We found no reliable gain in net yards.** We started with 14,691 plays where a rookie WR was on the field and the QB still had the ball 1.5 seconds after the snap. We compared releases half a second apart at five points in the play.
+
+This time the QB could throw to anyone. A sack or scramble during the wait counted. The earlier study of the same routes and air yards answers a narrower question.
+
+| Weighted comparison | Earlier release | Half a second later |
+|---|---:|---:|
+| Completions per 100 decisions | 73.9 | 62.9 |
+| Average pass depth | 3.6 yd | 6.5 yd |
+| Net yards per completed play | 7.5 | 9.8 |
+| Net yards per decision, including failures | 5.55 | 6.14 |
+
+The shorter passes help explain the trade-off. One delayed play carried 20% of the weight at one clock. Limiting those weights reduced the completion difference from 11.0 to 8.2 percentage points. Giving every WR equal weight changed the yardage difference from −0.59 to +0.27. We cannot tell how much of the completion difference comes from timing versus the openings the QB saw.
+
+![Five methods associate earlier releases with more completions and lower net yardage.](figures/timing-team.png)
+
+*Figure 43. Differences favor earlier throws when positive. Lines on the first two rows show 99.17% resampling ranges with the models held fixed. The other rows give separate model estimates. Unequal starting conditions remain after weighting.*
+
+### What if the window is shrinking?
+
+![Among warnings, 62.1% ended with a smaller gap that still measured at least two yards.](figures/timing-warning.png)
+
+*Figure 44. On 850 plays the QB waited long enough to check 2,568 warnings. A play can contribute more than one warning. We followed the same tracked defender for half a second. Two yards is a reference distance. It cannot tell us whether a pass would be safe.*
+
+**The gap shrank after 94.3% of warnings, but it fell below two yards after only 32.2%.** A straight-line projection was already right on 93.5% of its warnings. The gap can shrink because either player moves, and the WR may still have room.
+
+We found 77 immediate and 163 delayed passes after warnings. Only 21 receivers appeared at both timings at a common clock. Just three were targeted at both. The estimated yardage difference was compatible with a loss of 2.4 yards or a gain of 2.3. We couldn't establish that a warning makes an early throw more valuable.
+
+A separate model doubled the odds of throwing early only during warnings. Across **all** eligible plays it estimated 0.10 more completions per 100 plays and essentially unchanged yardage. That average includes thousands of plays where the rule never acted.
+
+Why did the [earlier simulation](#does-a-better-catch-model-change-the-result) favor throwing now by 0.75 yards? It replayed 41 selected quick targets and kept the same WR and pass depth. Here we let the QB switch targets and counted how the entire play ended. We still lack enough comparable throws to confirm the earlier estimate for those receivers.
+
+The advanced models missed our minimum improvements on 5,351 observed throws. Adding Combine tracking to the model with grades changed yardage error by less than 0.001 yards. We would use the warning for film review. The evidence doesn't support an automatic throw instruction or a receiver ranking.
+
+[See the timing tests, playing-time checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision)
