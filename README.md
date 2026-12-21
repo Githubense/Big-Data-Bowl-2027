@@ -4,7 +4,7 @@
 
 A quick throw may take advantage of a brief opening. Would the receiver still be open half a second later?
 
-[Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
+[Completion study](#do-earlier-throws-cause-more-completions) · [Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
 
 ## What we found
 
@@ -724,3 +724,27 @@ Why did the [earlier simulation](#does-a-better-catch-model-change-the-result) f
 The advanced models missed our minimum improvements on 5,351 observed throws. Adding Combine tracking to the model with grades changed yardage error by less than 0.001 yards. We would use the warning for film review. The evidence doesn't support an automatic throw instruction or a receiver ranking.
 
 [See the timing tests, playing-time checks and model comparisons](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision)
+
+## Do earlier throws cause more completions?
+
+We compared **5,351 actual passes** in 581 games. A throw at 1.8 seconds was compared with one at 2.3 seconds using movement through 1.7 seconds for both. The earlier group completed **72.7% versus 64.7%** after adjustment. Giving each tracked WR with both timings equal weight reduced the difference to 5.9 points, with enough uncertainty to include no gain.
+
+After balancing the recorded conditions, early throws traveled **3.7 air yards** on average, versus **6.8** for later throws. We kept the **5,045 passes** with distances seen at both timings after balancing. On those plays the gap was 5.27 points. Giving the groups the same mix of short and long throws brought the rates to **69.47% early and 69.45% later**.
+
+![The early completion gap falls from 5.27 points to 0.02 points after balancing pass distance.](figures/completions-depth.png)
+
+*Figure 45. Each row compares the same 5,045 passes. Lines show descriptive 95% resampling ranges by receiver and game. After matching air yards within each clock pair, the difference ranged from −3.47 to +3.49 percentage points.*
+
+**The QB might throw early because an easy pass is already available.** Throwing early might also make that short pass possible. Matching distance helps explain the numbers, but it cannot tell us which happened. The previous team study also counts plays where waiting could end in a sack or scramble.
+
+### What did we simulate?
+
+| Test | Model | What it answers |
+|---|---|---|
+| Replay 41 quick targets with shrinking windows | Conditional density forests for movement and ball flight, then a catch model | The logistic model favored throwing now by 10.9 points if the QB kept the same receiver and pass depth. |
+| Let the QB change targets across 14,691 plays | Separate forests for throwing and waiting | The model estimated 9.9 points more completions and 0.67 fewer net yards per play for earlier releases. |
+| Test whether timing has to be the cause | Two Monte Carlo simulations of one million plays each | Both reproduced about an eight-point gap by design. In one, timing helped. In the other, the QB chose easier openings early and timing had zero effect. |
+
+**Did the models improve?** Boosted trees using only NFL information had the lowest average prediction error. On 1,072 passes to the selected receiver, they beat simple regression by 0.0071 Brier points. That promising result missed our statistical standard after checking multiple models. Adding Combine tracking did not reliably help.
+
+[Methods, simulations and full results](WR_Quick_Throw_Separation.ipynb#Do-earlier-passes-cause-more-completions)
