@@ -631,3 +631,33 @@ We then looked for the first loss of separation between 1.3 and 3 seconds after 
 We gave each of the 63 receivers equal weight. Only 19 had ten opportunities. Among 36 with observations in consecutive seasons, higher rookie rates didn't carry over consistently. This can help pick plays for film review. We wouldn't use it to rank prospects or tell a QB to wait.
 
 [See the models, simulation and playing-time checks](WR_Quick_Throw_Separation.ipynb#Can-a-WR-reopen-the-passing-window)
+
+## Do Combine mechanics improve the predicted WR path?
+
+We paused each play 1.5 seconds after the snap and predicted the next second of the WR’s route. Each forecast used 32 possible paths from other receivers with similar movement. We tested whether a WR’s Combine mechanics could improve the expected path or tell us which paths to trust.
+
+![Two out routes where personalization helped on the left and hurt on the right](figures/wr-path-examples.png)
+
+*Figure 39. Each route starts at the WR’s location when the forecast begins. Gray lines are simulated paths. The arrows in the error labels show the change from NFL movement alone to the model with scouting data. These examples illustrate opposite outcomes.*
+
+**The model using only NFL movement and game context gave the most accurate forecasts.** We measured the average distance between the predicted and actual positions at ten instants. Every receiver counted equally.
+
+| Forecast | Targeted | Untargeted |
+|---|---:|---:|
+| Linear regression with NFL movement | 0.3303 yd | 0.3068 yd |
+| Nonlinear model with NFL movement | **0.3182 yd** | **0.2963 yd** |
+| Add official tests and grades | 0.3205 yd | 0.2977 yd |
+| Add sensor measurements | 0.3263 yd | 0.3017 yd |
+| Also favor paths from similar prospects | 0.3290 yd | 0.3058 yd |
+
+![WR trajectory errors on targeted and untargeted routes](figures/wr-path-models.png)
+
+*Figure 40. The sample includes 8,806 routes by 79 rookies. Each test held out the receiver and any shared plays. We only scored routes where the QB held the ball through 2.5 seconds. The model never saw who got the pass.*
+
+**Where did ML help?** The nonlinear NFL model improved the score for the range of possible paths by 2.4% over linear regression. A simpler regression with squared terms and interactions narrowed that gain to 0.6%. The average position gain over linear regression was 0.011 yards, below our 0.05-yard threshold.
+
+Adding Combine sensors on top of tests and grades reduced average error for 14 of 79 WRs. None improved by 0.05 yards across all their routes. Overall, adding sensors also increased error when we trained and tested on exactly the first 10, 20 or 40 eligible routes per WR. The sample favors players who got on the field. All 32 early-round WRs qualified, compared with 9 of 30 undrafted WRs.
+
+Including untargeted routes helped predict actual targets by about 0.01 yards. These forecasts describe routes while the QB held the ball. They cannot tell us what would have happened after delaying a quick throw.
+
+[See the path simulations, full speed-out comparison and validation](WR_Quick_Throw_Separation.ipynb#Do-Combine-mechanics-improve-the-predicted-WR-path)
