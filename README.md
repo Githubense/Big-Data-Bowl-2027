@@ -24,9 +24,15 @@ The [8.01-point completion gap for passes to any teammate](MODEL_REVIEW.md#why-t
 
 *2023–25, 46 early and 52 later targets in the same-WR comparison. Each lower row applies a different filter. Coverage and cushion could differ. A target is a pass aimed at the WR. Misses earn zero yards.*
 
+On **36/46 early throws (78.3%)**, the WR had more space than his average on matched later throws. The balanced gap was 52.4% larger.
+
+### When the model predicted less space in half a second
+
+On [86 flagged targets in a separate sample](MODEL_REVIEW.md#when-the-model-predicts-a-shrinking-window), receivers caught **36/41 early passes (87.80%) vs 28/45 later (62.22%)**, a 25.58 percentage-point gap. Early passes were shorter (5.29 vs 8.76 air yards) and gained less per catch (6.39 vs 9.64 yd). That left **5.61 vs 6.00 yards per target**. Giving each WR equal weight reversed the yardage difference from −0.39 to +0.25. No pair matched the WR, route, depth, coverage and cushion.
+
 ## What the model produces
 
-Estimate **the difference between throwing now and waiting half a second** in separation, catch probability and receiving yards per target. Only one release happened. [Monte Carlo simulation](MODEL_REVIEW.md#how-the-simulation-works) averages plausible paths for the same WR, route and depth.
+The 45 later throws happened on other plays. Our [ML simulation](MODEL_REVIEW.md#how-the-ml-system-tests-timing) replays each of the 41 early throws from the same frame, holding the WR, route, depth, cushion and coverage fixed. It estimates **throw now minus wait 0.5 seconds** in separation, catch probability and receiving yards per target.
 
 | Model | Predictors | Target and purpose |
 |---|---|---|
@@ -35,7 +41,7 @@ Estimate **the difference between throwing now and waiting half a second** in se
 | Regularized logistic regression | Release gap, WR position and speed, play context | Predict a catch (1 vs 0) without needing arrival data |
 | Ridge regression | Context and gaps at release and arrival | Predict yards after catch (YAC) while limiting overfitting |
 
-Each path contributes **catch probability × (air yards + expected YAC)**. [Follow one real four-yard out](MODEL_REVIEW.md#one-real-play) through both forecasts.
+[Monte Carlo simulation](MODEL_REVIEW.md#how-the-simulation-works) averages **catch probability × (air yards + expected YAC)** across paths. [Follow one real four-yard out](MODEL_REVIEW.md#one-real-play) through both forecasts.
 
 ## How well did it work?
 
@@ -66,7 +72,7 @@ The model underestimated catches on flagged quick throws by 9.42 percentage poin
 
 ## Conclusion and next steps
 
-On [41 early throws with predicted shrinking gaps](MODEL_REVIEW.md#simulation-checks), 335,872 draws favored releasing early by **10.93 percentage points and 0.75 yards per target**. Excluding paths where the receiver ran past the intended depth by over a yard cut the estimate on the same 32 plays from 0.70 to 0.32 yards. Repeated draws cannot verify the missing outcome.
+On [41 early throws with predicted shrinking gaps](MODEL_REVIEW.md#simulation-checks), 335,872 draws favored releasing early by **10.93 percentage points and 0.75 yards per target**. Excluding paths where the receiver ran past the intended depth by over a yard cut the estimate on the same 32 plays from 0.70 to 0.32 yards. Only one release happened. The replay assumes the same pass stayed available, so it cannot prove timing alone caused a gain.
 
 [Scientific, NFL and Samsung criteria](MODEL_REVIEW.md#scientific-and-competition-criteria) remain open. We tested Combine sensors against regular-season performance. The sensors added no reliable value. Advanced catch models failed to beat the strongest simple alternative by our required margin. The public Kaggle notebook is pending. [Next steps](MODEL_REVIEW.md#next-steps) are to validate forecasts on new games and randomize timing cues in practice to test causality.
 

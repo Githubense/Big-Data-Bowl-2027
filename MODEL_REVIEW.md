@@ -2,11 +2,11 @@
 
 [Project overview](README.md) · [Detailed report (PDF)](Model_Review.pdf) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Experiment log](ANALYSIS.md) · [Prior work](#prior-work)
 
-[Observed sample](#which-passes-are-comparable) · [Predictors and targets](#how-the-simulation-works) · [Accuracy and AUC](#how-often-was-the-catch-forecast-right) · [One real play](#one-real-play) · [Criteria](#scientific-and-competition-criteria)
+[Observed sample](#which-passes-are-comparable) · [86 flagged throws](#when-the-model-predicts-a-shrinking-window) · [ML implementation](#how-the-ml-system-tests-timing) · [Predictors and targets](#how-the-simulation-works) · [Accuracy and AUC](#how-often-was-the-catch-forecast-right) · [One real play](#one-real-play) · [Criteria](#scientific-and-competition-criteria)
 
 **Problem and hypothesis.** Does throwing half a second earlier give the same wide receiver (WR) more separation, catches or receiving yards per target? A defender may close during that wait. An existing opening may also explain the early release.
 
-**Proposed output.** Estimate early minus later for each outcome. Real passes show more space. The simulation favors early throws when space is shrinking, but the observed data do not establish a catch or yardage gain.
+**Proposed implementation.** Replay each flagged early throw twice from the same tracking frame. Estimate early minus later for each outcome. Real passes show more space. The simulation favors early throws when space is shrinking, but the observed data do not establish a catch or yardage gain.
 
 ## What the data show
 
@@ -49,6 +49,10 @@ A quick pass can exploit an existing opening. On 96/166 quick targets (57.8%) th
 
 The 767 passes involve 66 WRs in 421 games. Early throws had 4.05 versus 3.10 yards of space. Their catch difference was +0.73 percentage points (95% interval −8.03 to +10.00) and the yardage difference was −0.43 (−1.36 to +0.53). Requiring the same WR retains just 98/767 targets (12.8%). In that group the raw yardage difference is +0.29, but balancing gives −0.38. The direction depends on weighting.
 
+**How often was there more room?** On 36 of 46 early targets (78.3%), separation exceeded that WR’s average on matched later throws. Of those 36 throws, 28 were caught. The 36 catches in the table include eight other early throws. The balanced release gap was **52.4% larger** than the later average (4.42 vs 2.90 yards).
+
+**Where did the yards go?** Per target, the early group gained 0.276 more yards through the air on completions but 0.655 fewer after the catch. Together that gives −0.379 yards (−6.1%). Both components count misses as zero. Neither difference is statistically clear.
+
 As a separate check, matching coverage and alignment instead of WR left 362 targets to 58 players. Separation still favored early throws by 0.95 yards. The catch difference was −4.01 points (−18.69 to +11.25). In the original 380-target study, requiring five targets at each timing left 11 of 37 WRs and a +0.56-yard adjusted gap. Requiring ten left four. The 767-target study includes 31/32 prospects drafted in rounds 1–3, 27/45 in rounds 4–7 and 8/30 undrafted. Weighting cannot recover missing opportunities.
 
 ### Why the percentages differ across studies
@@ -56,6 +60,34 @@ As a separate check, matching coverage and alignment instead of WR left 362 targ
 - **Any teammate.** On [5,351 passes](ANALYSIS.md#do-earlier-throws-cause-more-completions), adjusted completions were 72.7% vs 64.7% (+8.01 points before rounding). Early passes averaged 3.7 air yards vs 6.8. On the 5,045 passes with overlapping distances, matching the distance mix reduced the gap from +5.27 to +0.02 points (69.47% vs 69.45%). Depth can itself change with timing.
 - **Whole play.** Separate forests on [14,691 decisions](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) allowed other targets, sacks and scrambles. The simulation gave +9.92 completions per 100 but −0.67 net yards per decision. Two synthetic million-play checks reproduced about eight extra completions per 100 both with a timing effect and with selection alone. They illustrate ambiguity and add no NFL observations.
 - **One catch at a fixed clock.** The [1.5-second forecast](WR_Quick_Throw_Separation.ipynb#Predicting-a-catch-before-release) used 1,072 rookie WR targets and NFL context and motion. It excluded release time and final pass depth. Boosted trees scored 0.7193 ROC AUC and 0.20290 Brier vs 0.6945 and 0.21027 for logistic regression, a 3.51% Brier reduction per target. At a 50% cutoff the trees had 66.60% accuracy vs 67.16% for regression and 61.57% always predicting a catch (660/1,072). The Brier gain passed the fixed-forecast comparison (Holm p = 0.0167), but only 88/200 training refits cleared 0.005. The 95% refit range spanned −0.0032 to +0.0134. This test predicts one outcome and contributes no numbers to the two-timing replay.
+
+## When the model predicts a shrinking window
+
+**Did the quick throw beat the defender?** Six tracking frames helped predict whether separation would shrink over the next half second. Of 125 test throws, 86 drew a warning. This comparison covers 35 WRs in 68 games. It uses different filters from the 98-target comparison.
+
+![Early throws had a higher catch rate, shorter air distance and fewer receiving yards per catch and per target](figures/shrinking-throw-outcomes.png)
+
+*Observed results, one vote per target. The first panel shows catches out of attempts. The next three show yards. Air yards measure pass depth, including on misses. Receiving yards per target count misses as zero.*
+
+**Why the catch rate and yardage disagree.** Receivers caught 36/41 early passes (87.80%) vs 28/45 later (62.22%), a 25.58 percentage-point gap. But the early passes traveled 5.29 air yards on average versus 8.76. Each early catch gained 6.39 yards versus 9.64 later. The 36 early catches earned 230 yards on 41 targets (5.61 per target). The 28 later catches earned 270 yards on 45 targets (6.00 per target).
+
+**Playing time changes the comparison.** Giving each WR equal weight within each group changes the catch rates to 85.26% vs 57.99% and the yards per target to 5.71 vs 5.46. The yardage difference flips from −0.39 to +0.25. Only 15 WRs had both timings. Just three pairs matched the same WR, route and air yards. None also matched coverage and starting cushion within half a yard.
+
+### How the ML system tests timing
+
+The 45 later throws happened on other plays. For each of the 41 early throws, what if the quarterback held the ball for 0.5 seconds? We cannot just follow the players after release. They can already react to the pass.
+
+The [notebook](WR_Quick_Throw_Separation.ipynb#Paired-forecasts-on-the-41-early-throws) starts both forecasts at the same frame. It holds the WR, route, air yards, cushion and coverage fixed. A movement forest simulates the wait. A second forest simulates flight. Logistic regression predicts a catch at each release, and ridge regression predicts yards after a catch. Monte Carlo averaging gives two estimates per target. We subtract the delayed estimate from the immediate one, then average within WR and across WRs.
+
+| Same 41 early targets | Release now | Wait 0.5 s | Now minus wait |
+|---|---:|---:|---:|
+| Gap to the tracked defender | 3.84 yd measured | 2.79 yd forecast | +1.05 yd |
+| Predicted catch probability | 75.84% | 64.91% | +10.93 points |
+| Expected receiving yards per target | 5.724 | 4.978 | +0.747 yd |
+
+*These are paired forecasts for 26 receivers. Differences use unrounded values. The warnings select plays with a predicted loss of space, so the gap difference is expected by design.*
+
+**What can we attribute to timing?** Throwing sooner may use an opening before it disappears. It cannot create space that already existed. The replay assumes the same pass stays available. Pressure, a coverage switch or a WR running past the catch point could make the delayed pass impossible. The 25.58-point observed gap and the 10.93-point forecast compare different situations. Neither tells us how much of the observed gap timing alone caused.
 
 ## How the simulation works
 
