@@ -2,40 +2,46 @@
 
 [Detailed report](MODEL_REVIEW.md) · [Detailed report (PDF)](Model_Review.pdf) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Run the analysis](WR_Quick_Throw_Separation.ipynb#Run-the-notebook)
 
-**Throw now or wait half a second?** A quarterback might throw early because the receiver is already open. Would releasing before the defender closes improve catches and yards?
+**Early throws found more space. We cannot establish that throwing sooner caused more catches or yards.** A defender might close the gap in half a second. The quarterback might also throw early because the receiver is already open.
 
 ## What happened on real passes?
 
-In the [NFL Big Data Bowl 2027 data](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data), we matched 380 rookie targets by receiver, route, alignment and coverage. Weighted linear regression estimated **0.77 yards more separation** on quick throws after adjusting for starting space and game context.
+We used [NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data) regular-season tracking. On 380 rookie targets matched by receiver, route, alignment and coverage, weighted linear regression estimated **0.77 yards more separation** at release after adjusting for starting space and game context (95% interval +0.31 to +1.23).
 
 ![Extra space at the snap and at release](figures/matched-separation.png)
 
-*2023–24. On 106 of 166 quick targets (63.9%), the receiver had more room than his average on similar later passes. We compared 1.1–2.0 versus 2.1–3.0 seconds after the snap. The +0.39 yards measures extra starting space across 2,286 routes.*
+*2023–24, 1.1–2.0 vs 2.1–3.0 seconds. On 106/166 quick targets (63.9%), the receiver had more room than his average on comparable later throws. The extra space at the snap averaged 0.85 yd (14.9%) on targets and 0.39 yd (6.5%) across 2,286 routes.*
 
-We then matched 767 passes by route, depth, season and career year at release times half a second apart. Requiring the same receiver left **98 targets to 20 players**. Early throws had 1.52 yards more space. Catch rates were 80.40% versus 77.41% and yards per target were 5.84 versus 6.22.
+The [8.01-point completion gap for passes to any teammate](MODEL_REVIEW.md#why-the-percentages-differ-across-studies) nearly vanished after balancing pass depth on comparable throws. To isolate the intended receiver, we [matched 767 passes](MODEL_REVIEW.md#which-passes-are-comparable) by route, air yards, season and career year at release times exactly half a second apart. Requiring the same wide receiver (WR) left **98 targets to 20 WRs**.
 
-![The intervals for catch rate and yards include zero](figures/receiver-timing.png)
+| Balanced result | Early | Later | Difference (95% interval) |
+|---|---:|---:|---:|
+| Separation at release | 4.42 yd | 2.90 yd | +1.52 (+0.56 to +2.47) |
+| Catch rate | 80.40% | 77.41% | +2.99 points (−6.69 to +12.47) |
+| Receiving yards per target | 5.84 | 6.22 | −0.38 (−1.69 to +0.86) |
 
-*2023–25. Each lower row adds one filter. The catch and yardage differences are uncertain. A target is a pass aimed at the receiver. Misses earn zero yards.*
+![Only the separation interval excludes zero for the same receiver](figures/receiver-timing.png)
 
-## Proposed model
+*2023–25, 46 early and 52 later targets in the same-WR comparison. Each lower row applies a different filter. Coverage and cushion could differ. A target is a pass aimed at the WR. Misses earn zero yards.*
 
-We only see one release. [Monte Carlo simulation](MODEL_REVIEW.md#how-the-simulation-works) compares both timings for the same receiver, route and depth. A warning means we expect the gap to shrink within half a second.
+## What the model produces
 
-| Model | Predictors | Target |
+Estimate **the difference between throwing now and waiting half a second** in separation, catch probability and receiving yards per target. Only one release happened. [Monte Carlo simulation](MODEL_REVIEW.md#how-the-simulation-works) averages plausible paths for the same WR, route and depth.
+
+| Model | Predictors | Target and purpose |
 |---|---|---|
-| Random forest for conditional density estimation (RFCDE) | Player positions, velocities and acceleration | Relative movement over 0.5 seconds |
-| Second RFCDE | Route, depth, alignment and spacing | Relative movement during ball flight |
-| Logistic regression | Release gap, receiver position, velocity and play context | Catch probability from catches (1) and misses (0) |
-| Ridge regression | Context and gaps at release and arrival | Yards after a catch |
+| Random forest for conditional density estimation (RFCDE) | Recent positions, velocity, acceleration and depth | Sample how the WR and defender move while waiting |
+| Second RFCDE | Route, depth, alignment and relative position | Estimate how spacing changes during flight |
+| Regularized logistic regression | Release gap, WR position and speed, play context | Predict a catch (1 vs 0) without needing arrival data |
+| Ridge regression | Context and gaps at release and arrival | Predict yards after catch (YAC) while limiting overfitting |
 
-For each timing, **expected yards per target = catch probability × (pass depth + expected yards after a catch)**.
+Each path contributes **catch probability × (air yards + expected YAC)**. [Follow one real four-yard out](MODEL_REVIEW.md#one-real-play) through both forecasts.
 
-## How we tested it
+## How well did it work?
 
-We tested on receivers excluded from training. The gap shrank after **45 of 48 warnings** on 70 real waits. On 125 throws, the revised model lowered catch probability error from 0.1933 to 0.1726 and yardage error from 4.63 to 4.40 yards. Blending boosted trees and regression barely beat segmented logistic regression (Brier score 0.1695 versus 0.1696). The gain missed the 0.005 threshold, so we kept logistic regression.
-
-[Model comparisons](MODEL_REVIEW.md#model-comparisons) · [Simulation checks](MODEL_REVIEW.md#simulation-checks) · [Full experiment log](ANALYSIS.md)
+- **Movement.** On 70 real waits, the gap shrank after 45/48 warnings (93.75%). Gap error was 0.313 yd vs 0.395 for ridge. The adjusted comparison was uncertain. Across 267 waits the forest improved by 0.055 yd.
+- **Catches.** On [125 held-out throws to 43 WRs](MODEL_REVIEW.md#how-often-was-the-catch-forecast-right), revised logistic regression scored **0.714 ROC AUC and 78.00% accuracy** at 50%, vs 73.10% always predicting a catch, weighting WRs equally. Brier error fell from 0.1933 to 0.1726, log loss from 0.5759 to 0.5236 and yardage RMSE from 4.63 to 4.40 yd.
+- **Model choice.** Blending boosted trees with regression barely beat segmented logistic regression (Brier 0.1695 vs 0.1696). The gain missed the 0.005 minimum and reversed in both season tests. We kept the prespecified logistic model. A [separate 1.5-second forecast](MODEL_REVIEW.md#why-the-percentages-differ-across-studies) scored 0.719 AUC and 66.60% accuracy on 1,072 targets. It predicts a catch only.
 
 <details>
 <summary>Movement tests</summary>
@@ -60,8 +66,8 @@ The model underestimated catches on flagged quick throws by 9.42 percentage poin
 
 ## Conclusion and next steps
 
-**Earlier throws found more space. We cannot establish that they caused more catches or yards.** On 41 flagged quick throws, 335,872 simulations favored throwing now by 10.93 percentage points and 0.75 yards per target.
+On [41 early throws with predicted shrinking gaps](MODEL_REVIEW.md#simulation-checks), 335,872 draws favored releasing early by **10.93 percentage points and 0.75 yards per target**. Excluding paths where the receiver ran past the intended depth by over a yard cut the estimate on the same 32 plays from 0.70 to 0.32 yards. Repeated draws cannot verify the missing outcome.
 
-Use warnings for video review. [Test on new games and randomize release cues in practice](MODEL_REVIEW.md#next-steps) before recommending a timing rule.
+[Scientific, NFL and Samsung criteria](MODEL_REVIEW.md#scientific-and-competition-criteria) remain open. We tested Combine sensors against regular-season performance. The sensors added no reliable value. Advanced catch models failed to beat the strongest simple alternative by our required margin. The public Kaggle notebook is pending. [Next steps](MODEL_REVIEW.md#next-steps) are to validate forecasts on new games and randomize timing cues in practice to test causality.
 
-[Prior work on RFCDE, NFL Ghosts and Ghostbusters](MODEL_REVIEW.md#prior-work) · [MIT license for original code](LICENSE) · [Competition rules](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/rules)
+[Experiment log](ANALYSIS.md) · [RFCDE, NFL Ghosts and Ghostbusters](MODEL_REVIEW.md#prior-work) · [MIT license for original code](LICENSE) · [Competition rules](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/rules)
