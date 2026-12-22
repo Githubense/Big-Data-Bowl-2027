@@ -4,9 +4,9 @@
 
 Early passes were shorter. Among 5,045 passes at comparable distances, the gap was **0.02 points** after matching air yards. We found no reliable gain in net yards. The quarterback may have thrown early because he saw an opening.
 
-Our best catch model by prediction error used NFL data alone and reached **0.736 AUC**. Adding Combine tracking increased prediction error by **0.24%** compared with using official tests and grades. The results support a catch prediction project. They leave the best release time unresolved.
+**Can we predict a catch before release?** We froze the play 1.5 seconds after the snap. On 1,072 passes to the selected rookie receiver, boosted trees using NFL tracking reduced probability error by **3.51%** versus logistic regression (AUC **0.719**). Adding Combine sensors did not help.
 
-[Model results](#which-models-predicted-catches-best) · [Full analysis and 46 figures](ANALYSIS.md) · [Notebook](WR_Quick_Throw_Separation.ipynb)
+[Model review](MODEL_REVIEW.md) · [Two-page PDF](Model_Review.pdf) · [Full timing analysis](ANALYSIS.md) · [Notebook](WR_Quick_Throw_Separation.ipynb)
 
 ## Did receivers start with more room?
 
@@ -55,6 +55,14 @@ The 99.17% interval for the adjusted gap was **+4.26 to +11.85 points**. With eq
 </details>
 
 ## Which models predicted catches best?
+
+**Before the throw.** Using data through 1.5 seconds, we predicted the chance of a catch if the quarterback threw to the selected receiver between 1.6 and 2.5 seconds. We held out entire receivers. Boosted trees scored 0.20290 Brier error versus 0.21027 for logistic regression. They beat regression in 174 of 200 retraining runs and cleared our 0.005 minimum in 88. The choice is provisional.
+
+![Predicted and actual catch rates plus the effect of NFL movement, model choice and Combine sensors](figures/catch-at-15.png)
+
+*Each group has 214 or 215 targets. The lines show 95% ranges when we resample receivers and games with forecasts fixed. The sensor comparison adds tracking to official tests and grades. In the highest group, 184 of 214 passes were caught. The [notebook](WR_Quick_Throw_Separation.ipynb#Predicting-a-catch-before-release) flags the remaining 30 plays for video review.*
+
+**With release timing known.** The earlier experiment below used a different set of inputs. Its scores answer a separate question.
 
 Of the 5,351 attempts, **1,072 (20.0%)** went to the rookie WR selected for tracking before we checked the target. We trained and tested catch models on those passes to **71 receivers**. We held out entire receivers during testing and tuned the models only on training data. Models knew when the QB released the ball.
 
@@ -114,7 +122,7 @@ We also simulated two hypothetical scenarios with one million plays each. We des
 
 **Use the model for film review.** The adjusted gap was **8.01 points** across 5,351 passes. On the 5,045 comparable passes it went from **5.27 to 0.02 points** after matching distance. The quarterback's other reads and much of the defense are unobserved. To test whether a faster release actually helps, randomly assign timing instructions in comparable practice reps and count every outcome, including sacks and scrambles.
 
-For **Samsung Innovation Campus**, the strongest candidate is NFL-only boosted trees (**0.736 AUC**, **3.46% lower Brier error** than logistic regression). The next test is to freeze every play at 1.5 seconds, hide the eventual release time and predict a catch if the selected WR gets the pass.
+For **Samsung Innovation Campus**, use the [1.5-second catch forecast](MODEL_REVIEW.md) as a prototype. Test it on a fresh season and compare the flagged misses with randomly selected misses to see whether coaches find more useful plays per hour.
 
 For the **Big Data Bowl**, hold off on this proposal. The true Combine profiles lost or tied in **73%** of shuffle tests. Require sensors to improve Brier score by at least **0.005** over the best model without them, with consistent season results and a corrected p-value below **0.05**. All three seasons have been explored. Independent confirmation needs new data.
 
