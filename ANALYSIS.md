@@ -1,12 +1,10 @@
-# Do quick throws create an offensive advantage?
+# Quick throws and receiver separation
 
-**Earlier passes were completed more often and traveled shorter distances.** We found no reliable increase in net team yards. The quarterback may have acted on an opening he already saw.
+**Would the same receiver benefit if the quarterback threw half a second earlier?** In the [matched passes](#quick-throws-across-three-seasons), early throws found receivers with more room. We could not establish that the timing improved catches or receiving yards. The [replay](#does-a-better-catch-model-change-the-result) estimates the alternative under assumptions about the defender and the pass remaining available.
 
-This file preserves the studies in the order we ran them. We began by measuring receiver separation. We then [replayed the same target](#does-a-better-catch-model-change-the-result), [allowed the quarterback to change targets](#does-throwing-earlier-help-the-offense) and [compared passes at similar distances](#do-earlier-throws-cause-more-completions). The [model review](MODEL_REVIEW.md) explains how these results fit together and why we added a separate pre-release forecast.
+[Model review](MODEL_REVIEW.md) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Combine tests](#can-combine-tracking-identify-who-benefits-most)
 
-## Would the receiver still be open half a second later?
-
-[Five-yard test](#is-five-yards-a-reason-to-throw-early) · [Completion study](#do-earlier-throws-cause-more-completions) · [Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
+This research log keeps earlier model versions and separate studies for reference. The [final section](#does-throwing-earlier-help-the-offense) covers a different decision where the quarterback could choose another target.
 
 ## What we found
 
@@ -205,7 +203,13 @@ Average and peak drill speeds helped the [ridge regression model](WR_Quick_Throw
 
 The real throws matched on route, exact air yards, season and career year. Quick throws had **0.95 yards more room at release**. On plays with a recorded starting cushion, the receiver already had **0.90 yards more room at the snap** on average. The two measurements can refer to different defenders.
 
-The simulation followed 34 receivers with a tracked defensive back within five yards. Each quick throw had a later comparison on the same route, at the same depth and in the same career year. We allowed matches across seasons. The model simulated both choices on each quick throw.
+**What if both passes went to the same receiver?** We kept 46 early and 52 later throws to 20 receivers in 85 games. The release gap grew from 2.90 yards on later throws to 4.42 on early throws. Catch rates were 80.40% early versus 77.41% later. Receiving yards per target averaged 5.84 early versus 6.22 later.
+
+![Matched release gaps, catches and yards per target](figures/receiver-timing.png)
+
+*Each row below the first adds one restriction to the original matches. The 95% intervals for the same receiver exclude zero for separation (+0.56 to +2.47 yards) and include zero for catches (−6.69 to +12.47 percentage points) and yards (−1.69 to +0.86 per target). The same-receiver comparison allows differences in coverage and starting cushion.*
+
+**An earlier replay.** The simulation followed 34 receivers with a tracked defensive back within five yards. Each quick throw had a later comparison on the same route, at the same depth and in the same career year. We allowed matches across seasons. The model simulated both choices on each quick throw.
 
 ![Differences in catch probability and yards per target on real and simulated throws. All six intervals include zero.](figures/expanded-timing.png)
 
@@ -691,6 +695,8 @@ We also tried predicting both players from their movement at 1.5 seconds. We est
 [See the simulations, WR scores and validation](WR_Quick_Throw_Separation.ipynb#WR-separation-above-expectation)
 
 ## Does throwing earlier help the offense?
+
+**Archived studies.** These analyses have different targets or outcomes. They do not contribute to the same-receiver replay. [Original team study design](QUICK_THROW_PLAN.md) · [Return to the receiver results](#does-a-better-catch-model-change-the-result)
 
 **Earlier passes were completed more often. We found no reliable gain in net yards.** We started with 14,691 plays where a rookie WR was on the field and the QB still had the ball 1.5 seconds after the snap. We compared releases half a second apart at five points in the play.
 

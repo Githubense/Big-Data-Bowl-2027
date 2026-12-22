@@ -1,5 +1,7 @@
 # Do quick throws improve catches and yards?
 
+**Archived team study.** This design allowed the quarterback to switch receivers. See the [current proposal](MODEL_REVIEW.md) for the comparison that keeps the intended receiver fixed.
+
 **Decision for a coach** — When a receiver has space and the defender is closing, should the QB release now or let the play develop for another half second?
 
 **Study status** — The [timing study](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) ran on the supplied regular-season data. The text below preserves the original design. The overall comparison passed the receiver counts and retained important imbalances. The warning subgroup failed the receiver-count screen. All seasons were previously explored. A randomized practice experiment remains outside the available data.
@@ -98,7 +100,7 @@ Keep ML results in their own corrected family. Retain the 0.005 Brier improvemen
 ## Implementation record
 
 - **Completed** — Rebuilt the five decision clocks, estimated the chance of release, developed a predecision warning and checked support before comparing outcomes. The exact warning comparison stops at counts and uncertainty ranges. No receiver-specific timing effect qualifies.
-- **Completed as retrospective diagnostics** — Weighted timing comparisons, backward regression, simulations allowing the target to change, separate early-release policies, exposure and sensitivity analyses, and the advanced ML and Combine benchmarks. The [notebook](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) records the assumptions, results and failed tests. [Read the football summary](README.md#does-throwing-earlier-help-the-offense).
+- **Completed as retrospective diagnostics** — Weighted timing comparisons, backward regression, simulations allowing the target to change, separate early-release policies, exposure and sensitivity analyses, and the advanced ML and Combine benchmarks. The [notebook](WR_Quick_Throw_Separation.ipynb#Testing-the-release-decision) records the assumptions, results and failed tests. [Read the team results](ANALYSIS.md#does-throwing-earlier-help-the-offense).
 - **Still external** — A randomized practice study and an untouched season. These would need new observations and have not been run.
 
 Causal interpretation requires that each action is well defined, that comparable histories support both choices and that no unmeasured factor drives both the choice and outcome. The last assumption is particularly doubtful here. No result from this sample can establish that earlier throws improve every play.

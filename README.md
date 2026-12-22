@@ -1,58 +1,58 @@
-# Do quick throws create an offensive advantage?
+# Do quick throws help the intended receiver?
 
-**Should a quarterback throw now or wait half a second?** Earlier passes were caught more often, but they were shorter. We found no reliable gain in team yards. The quarterback may have thrown sooner because the receiver was already open.
+**When a defender is closing, should the quarterback throw now or wait half a second?** Early throws found receivers with more space. We found no reliable gain in catches or receiving yards. The quarterback may have thrown early because the receiver was already open.
 
-[Printable report](Model_Review.pdf) · [Models and results](MODEL_REVIEW.md) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Detailed analysis](ANALYSIS.md)
+[Printable report](Model_Review.pdf) · [Models and results](MODEL_REVIEW.md) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Research history](ANALYSIS.md)
 
-## Does throwing earlier help the offense?
+## What happened on real passes?
 
-We used NFL Big Data Bowl 2027 tracking and regular-season outcomes to test whether throwing before a defender closes the gap improves catches and yards.
+Using NFL Big Data Bowl 2027 data, we matched 380 rookie targets by receiver, route, alignment and coverage. Quick throws had **0.77 yards more separation** after adjusting for starting space and game context.
 
-**Separation.** We matched 380 passes by rookie receiver, route, alignment and coverage. After adjusting for starting space and game context, the intended receiver had **0.77 yards more room at release** on quick throws.
+![Extra space at the snap and at release](figures/matched-separation.png)
 
-![Starting space and separation at release](figures/matched-separation.png)
+*2023–24. On 106 of 166 quick targets (63.9%), the receiver had more room than his average on similar later passes. We compared 1.1–2.0 versus 2.1–3.0 seconds after the snap. The +0.39 yards measures starting space across 2,286 routes.*
 
-*In 2023–24, 106 of 166 quick targets (63.9%) had more room than the receiver's average on similar later throws. We compared 1.1–2.0 versus 2.1–3.0 seconds after the snap. The +0.39 yards measures starting space across all matched routes.*
+Next we matched 767 passes by route, depth, season and career year at release times half a second apart. Requiring the **same receiver** left 98 targets to 20 players. Early throws had **1.52 yards more space**. Catch rates were 80.40% versus 77.41% and yards per target were 5.84 versus 6.22. Both outcome differences were uncertain.
 
-**Catches.** On 5,351 passes to any teammate in 2023–25, we compared release times half a second apart, such as 1.8 versus 2.3 seconds. Adjusted completion rates were **72.67% early versus 64.66% later**. Passes averaged 3.72 versus 6.85 yards downfield.
+![The intervals for catches and yards cross zero](figures/receiver-timing.png)
 
-![Completion gap before and after balancing pass distance](figures/completions-depth.png)
+*2023–25. Each lower row adds one filter to the first row. A target is a pass aimed at a receiver. Misses count as zero yards.*
 
-*On the same 5,045 comparable passes, balancing distance reduced the gap from +5.27 to +0.02 percentage points. Waiting can change which pass is available.*
+## How do we test waiting?
 
-## What did we train?
+Each play shows only one release. We simulate both timings for the same receiver, route and intended depth.
 
-| Question | Model and result |
+| Model | Purpose |
 |---|---|
-| Would the same pass work later? | Random forests simulated movement and flight. Logistic regression predicted catches and ridge regression predicted yards after a catch. On 41 plays with shrinking space, keeping the receiver and depth fixed favored throwing now by **10.93 percentage points and 0.75 yards per target**. |
-| What if the target changes? | Separate forests used similar plays, including sacks and scrambles. Across 14,691 plays, they estimated **9.92 more completions per 100 decisions and 0.67 fewer team yards per play**. |
-| When should the quarterback throw? | On 5,351 passes, boosted trees using game context and movement reduced catch probability error from 0.21321 to 0.21134 versus logistic regression. The gain missed our 0.005 threshold. Predicting an advantage for each play failed to beat one average gap. |
+| Random forests for conditional density estimation (RFCDE) | Simulate possible gaps during the wait and ball flight from player positions and movement. |
+| Logistic regression | Predict catch probability from separation, receiver position, velocity and play context at release. |
+| Ridge regression | Estimate yards after a catch from context and simulated spacing while limiting overfitting. |
 
-Waiting may open a longer pass to another teammate. That explains why the two simulations can disagree.
+We compare catch probability and **expected yards per target** at both times. Expected yards equal catch probability × (pass depth + expected yards after a catch).
 
-**Separate check.** At [1.5 seconds after the snap](MODEL_REVIEW.md#why-predict-a-catch-before-release), boosted trees reduced catch prediction error by 3.51% versus regression on 1,072 targets. This tests catch prediction alone. It cannot tell us whether to wait.
+## Did it work?
+
+We tested on receivers excluded from training. On 70 real waits, the gap shrank after **45 of 48 warnings**. On 125 throws, blending boosted trees with regression barely lowered catch prediction error versus flexible logistic regression (Brier score 0.1695 versus 0.1696). The gain missed our 0.005 threshold. We kept logistic regression.
+
+On **41 quick throws** with a predicted loss of space, the simulation favored throwing now by **10.93 percentage points and 0.75 yards per target**. No later throw matched the route, depth, timing, career year, coverage and starting gap together. Use warnings for video review. A randomized practice test could establish whether acting on them helps.
 
 <details>
 <summary>Five-yard throws, playing time and yards after the catch</summary>
 
-At five yards the catch rates were 78.8% versus 73.6%, an uncertain difference. Removing one 80-yard gain cut the extra yards after the catch from 0.44 to 0.01 in 436 matched catches.
+On a [five-yard out](ANALYSIS.md#who-closed-the-gap), the defender closed most of the gap. On a five-yard slant the receiver did. Removing one 80-yard gain from 436 matched catches cut the extra yards after the catch from 0.44 to 0.01.
 
 </details>
 
 <details>
 <summary>Season checks and playing time</summary>
 
-We tested on receivers excluded from training. In a separate comparison, equal receiver weighting changed the yardage gap from −0.59 to +0.27. Combine tracking added no reliable value. All seasons have been explored.
+We weighted receivers equally in the replay and varied target counts. Combine speeds and route drills added no reliable predictive value. All three seasons have been explored.
 
 </details>
 
 <details>
 <summary>How we checked the simulations</summary>
 
-The 335,872 simulated flights reused 41 throws. The model underestimated the early catch rate by 9.42 points. No delayed throw matched all conditions.
+The 335,872 simulated outcomes reused 41 throws. The model underestimated the early catch rate by 9.42 points. On the same 32 throws, excluding paths more than a yard past the target reduced the estimated gain from 0.70 to 0.32 yards.
 
 </details>
-
-## What is missing?
-
-Only 21 receivers had both timings when the model predicted a shrinking gap. We needed 30. Use these warnings for video review. Before recommending a release time, test on new games and randomly assign timing cues in comparable practice plays, counting every outcome.
