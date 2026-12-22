@@ -1,18 +1,14 @@
 # Wide receiver separation on quick throws
 
-## Abstract
-
 **Does throwing half a second sooner improve catches or yards?** On 380 comparable targets, receivers had **0.77 more yards of separation** at release on quick throws. In a separate analysis of 5,351 NFL passes, the adjusted completion rate was **72.67% early versus 64.66% later**, a difference of **8.01 percentage points**.
 
 Early passes were shorter. Among 5,045 passes at comparable distances, the gap was **0.02 points** after matching air yards. We found no reliable gain in net yards. The quarterback may have thrown early because he saw an opening.
 
 Our best catch model by prediction error used NFL data alone and reached **0.736 AUC**. Adding Combine tracking increased prediction error by **0.24%** compared with using official tests and grades. The results support a catch prediction project. They leave the best release time unresolved.
 
-[Model results](#which-models-predicted-catches-best) · [Conclusion](#conclusion) · [Full analysis and 46 figures](ANALYSIS.md) · [Notebook](WR_Quick_Throw_Separation.ipynb)
+[Model results](#which-models-predicted-catches-best) · [Full analysis and 46 figures](ANALYSIS.md) · [Notebook](WR_Quick_Throw_Separation.ipynb)
 
-## Development
-
-### Did receivers start with more room?
+## Did receivers start with more room?
 
 We matched 2023–24 rookie receivers by route, alignment and coverage. Quick throws came 1.1–2.0 seconds after the snap and later throws came at 2.1–3.0 seconds. For each quick route, we compared the receiver's space with his average on matching later throws.
 
@@ -27,7 +23,7 @@ The fractions count quick routes only. Among quick targets, **78.1%** had more r
 
 *After adjusting for starting cushion and game context, the difference was +0.77 yards on targets to 37 WRs (95% interval +0.31 to +1.23) and +0.71 across all routes. The primary defender at the snap and nearest defender at release can differ.*
 
-### Does throwing earlier help the offense?
+## Does throwing earlier help the offense?
 
 We compared **1,962 early and 3,389 later attempts** in 581 regular-season games from 2023–25. We paired releases at 1.6–2.0 seconds with releases exactly half a second later. For throws at 1.8 and 2.3 seconds, for example, we used movement through 1.7 seconds for both. The QB could target anyone.
 
@@ -58,7 +54,7 @@ The 99.17% interval for the adjusted gap was **+4.26 to +11.85 points**. With eq
 
 </details>
 
-### Which models predicted catches best?
+## Which models predicted catches best?
 
 Of the 5,351 attempts, **1,072 (20.0%)** went to the rookie WR selected for tracking before we checked the target. We trained and tested catch models on those passes to **71 receivers**. We held out entire receivers during testing and tuned the models only on training data. Models knew when the QB released the ball.
 
@@ -93,7 +89,7 @@ Adding scouting data to NFL-only trees hurt slightly in 2024 and helped slightly
 
 </details>
 
-### What did the simulations show?
+## What did the simulations show?
 
 On 850 plays where the QB waited, the gap shrank after **94.3%** of 2,568 warnings, versus **93.5%** for a straight-line forecast. Only **32.2%** of warnings ended with less than two yards of space. A shrinking gap can still leave room for a catch.
 
@@ -114,7 +110,7 @@ We also simulated two hypothetical scenarios with one million plays each. We des
 
 </details>
 
-## Conclusion
+---
 
 **Use the model for film review.** The adjusted gap was **8.01 points** across 5,351 passes. On the 5,045 comparable passes it went from **5.27 to 0.02 points** after matching distance. The quarterback's other reads and much of the defense are unobserved. To test whether a faster release actually helps, randomly assign timing instructions in comparable practice reps and count every outcome, including sacks and scrambles.
 
