@@ -1,77 +1,96 @@
-# Can we predict a catch before the quarterback throws?
+# Do quick throws create an offensive advantage?
 
-**Model selection for Samsung Innovation Campus** · [Printable version](Model_Review.pdf) · [Notebook](WR_Quick_Throw_Separation.ipynb#Predicting-a-catch-before-release)
+[Printable report](Model_Review.pdf) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Study design](QUICK_THROW_PLAN.md) · [Detailed analyses](ANALYSIS.md)
 
-Use **histogram gradient boosting** as the working model for reviewing game video. Given only what we can measure by 1.5 seconds after the snap, it predicted catch probabilities better than logistic regression on receivers held out of training. Its advantage varied when we retrained it. We still need fresh games to confirm it.
+**Should a coach tell the quarterback to throw half a second sooner when a defender is closing?** The early passes in our data were completed more often. They were also shorter. We found no reliable gain in team yards, and our models could not identify when changing the release time would improve both outcomes.
 
-## What would a coach do with it?
+Consider a quarterback who can throw a short pass now or wait for a teammate farther downfield. A four-yard catch helps the completion rate. On third down with seven yards to go, it may still end the drive. We evaluate **completions per 100 decisions** and **net team yards per decision** separately.
 
-A coach wants to find promising plays that ended without a catch. Reviewing every pass takes time. The model gives each actual target a probability based on the start of the play. A coach can then inspect unexpected misses for a late read, a defender closing, poor ball placement or a route problem. The score cannot assign blame.
+## What the proposed tool would do
 
-**Example from the test.** In the highest-scoring fifth, the model forecast an average catch probability of **83.1%**. Receivers caught **184 of 214 (86.0%)**. That leaves **30 clips** to review. The notebook builds this list locally in `fx_clips`. Whether the list saves coaches time still needs a user test.
+For a play under review, pause at the same instant for both choices. For example, use movement through 1.7 seconds after the snap to compare a throw at 1.8 seconds with one at 2.3. Show the likely change in space, catch probability and yards. Flag a play for review when the receiver may lose space. Withhold a timing recommendation when the data lack comparable examples.
 
-## What did we train?
+The key difficulty is that we see only one choice on each play. An early throw may beat a closing defender. It may also be the quarterback's response to an opening that already exists.
 
-| Question | Definition |
-|---|---|
-| Task | Supervised binary classification. Estimate the probability of a catch **given that this receiver is targeted** on a pass released 1.6–2.5 seconds after the snap. The catch itself can happen later. |
-| Data | NFL Big Data Bowl 2027. Rookie regular-season plays from 2023–25. One eligible wide receiver (WR) per play, chosen in a fixed ID order before checking who received the pass. |
-| Target variable | 1 for a completion, 0 for an incompletion or interception. Of **1,072 targets** to **71 WRs** in **416 games**, 660 were caught (61.6%), 389 were incomplete and 23 intercepted. Untargeted routes are excluded from this score. |
-| Game inputs | Down, distance to a first down, field position, quarter, clock, score, slot or outside alignment, motion and pre-snap cushion (the starting distance to the assigned defender). |
-| Movement inputs | WR depth, distance to the sideline, speed, direction and acceleration from tracking at 1.0, 1.2 and 1.5 seconds. Relative position and velocity of the nearest tracked defensive back (DB) when available. |
-| Separate Combine test | Add 12 body measurements and official tests, three prospect grades, then sensor speeds in the Gauntlet and 40-yard dash, time to turn and entry speed on the speed-out drill. |
-| Excluded from prediction | Player and team IDs, actual target, release time, air yards, final route and coverage labels, pressure attribution, future movement and play outcome. The target and release time define which plays we evaluate. |
+## What we observed
 
-Logistic regression is a simple reference for a yes/no outcome. A second regression allows curved relationships. The tree model learns combinations of conditions, such as how speed and space work together at different depths. We fitted 35 small trees in sequence, tuning their size within the training data. The model name in scikit-learn is `HistGradientBoostingClassifier`.
+We linked NFL Big Data Bowl 2027 regular-season game tracking to player participation by game, play and player. The schedule and roster identify rookie seasons. Frame timestamps locate the snap and release. Official Combine results, prospect grades and drill sensors let us check whether pre-draft measurements add information. A **target** is a pass aimed at a particular receiver, caught or missed. **Separation** is the distance to the nearest defender. We used no outside football data.
 
-## Which model worked best?
+| Sample | Comparison | Finding |
+|---|---|---|
+| 380 targets to 37 rookie wide receivers (WRs), 2023–24 | Same WR, route, alignment and coverage. Quick meant 1.1–2.0 seconds after the snap versus 2.1–3.0. | Adjusting for starting space and game context, receivers had **0.77 more yards of separation** at release (95% interval +0.31 to +1.23). On 106 of 166 quick targets they had more room than their average on similar later throws. |
+| 5,351 team passes in 581 games, 2023–25 | 1,962 releases at 1.6–2.0 seconds versus 3,389 exactly half a second later across five time pairs. The pass could go to anyone. | After adjustment, **72.67% versus 64.66%** were caught. The gap was +8.01 percentage points (99.17% interval +4.26 to +11.85). Early passes traveled 3.72 yards downfield on average versus 6.85. |
+| 5,045 of those passes with comparable distances | Give both groups the same mix of pass distances within each time pair. | The gap fell from **+5.27 to +0.02 points** (95% interval −3.47 to +3.49). Final rates were 69.47% and 69.45%. |
 
-All rows use the same 1,072 targets. **Brier error** is the mean squared difference between the forecast and the 0/1 outcome. Lower is better. A forecast of 80% costs 0.04 for a catch and 0.64 for a miss. **AUC** measures how often a catch ranks above a non-catch in a randomly chosen pair. Higher is better.
+![How matching the distance of the pass changes the gap](figures/completions-depth.png)
 
-| Model and inputs | Brier error | AUC |
+*Both rows use the same 5,045 passes. The +8.01 estimate uses the larger sample. Air yards measure how far downfield the target was. Waiting can change which pass is available, so matching distance may also remove a real consequence of waiting.*
+
+## How the models compare the two choices
+
+**1. Compare similar decisions.** Regularized logistic regression estimates how likely an early release was from the game situation, alignment, starting cushion, receiver movement and visible defenders. Plays where either timing was plausible get more weight. Separate completion models adjust for remaining measured differences. Giving equal weight to each receiver with both timings reduced the +8.01-point gap to +5.90 (99.17% interval −2.37 to +13.26). In the broader study, the model follows each decision to throw or hold so a sack or scramble during the wait still counts.
+
+**2. Predict whether the opening will shrink.** A random forest for conditional density estimation (RFCDE) learns a range of likely receiver and defender positions from similar plays. On 70 real waits, the gap shrank after 45 of 48 warnings. A larger check using straight-line movement corrected by ridge regression found that only 32.2% of warnings ended with less than two yards of room. A receiver can lose space and still be open.
+
+**3. Replay the same throw.** On 41 quick targets to 26 WRs with shrinking space, we kept the receiver, route and intended depth fixed. One forest simulated half a second of player movement. Another simulated how the gap changed during ball flight. Logistic regression predicted a catch from the expected release position, speed, direction and defender distance. Ridge regression estimated yards after a catch using the simulated arrival. Misses earned zero receiving yards.
+
+> Expected receiving yards per target = catch probability × (air yards + expected yards after a catch).
+
+| Equal weight per receiver | Throw now | Wait 0.5 seconds | Estimated early advantage |
+|---|---:|---:|---:|
+| Catch probability | 75.84% | 64.91% | +10.93 percentage points |
+| Receiving yards per target | 5.724 | 4.978 | +0.747 yards |
+
+*Differences use unrounded predictions. Two timings, two repetitions, 512 movement draws and four flight draws per path produced 335,872 scenarios from the same 41 plays.*
+
+The model underestimated the observed early catch rate by **9.42 points** (85.26% with equal WR weight). No later throw matched every condition. On the same 32 plays with enough plausible delayed paths, removing paths where the receiver had already run more than a yard past the intended depth cut the estimated gain from **0.70 to 0.32 yards**.
+
+**4. Let the quarterback change targets.** We started with 14,691 plays where the recorded pass, sack or scramble came after 1.5 seconds. We chose one visible rookie WR by a fixed rule before checking the target. Two separate forests averaged outcomes from similar plays under each timing. This allows other receivers, sacks and scrambles to affect team yardage.
+
+| Team comparison | Extra completions per 100 decisions | Change in net yards per decision |
 |---|---:|---:|
-| Average catch rate in training | 0.23683 | — |
-| Boosted trees, game context only | 0.21991 | 0.652 |
-| Logistic regression, context and NFL movement | 0.21027 | 0.695 |
-| Flexible logistic regression, same inputs | 0.21038 | 0.694 |
-| **Boosted trees, context and NFL movement** | **0.20290** | **0.719** |
-| Same trees plus official tests and grades | 0.20408 | 0.717 |
-| Same trees plus tests, grades and all four sensor measures | 0.20444 | 0.715 |
+| Weight observed decisions to compare now versus waiting 0.5 seconds | +11.03 | −0.59 |
+| Simulate whole plays using similar historical outcomes | +9.92 | −0.67 |
+| Encourage earlier throws by doubling release odds, leaving later decisions open | +2.28 | −0.01 |
 
-![Forecast and observed catch rates by group, alongside reductions in Brier error from NFL movement, boosted trees and Combine sensors](figures/catch-at-15.png)
+*The last row tests a smaller change in behavior using regression over successive decisions. The first row's 99.17% yardage interval spans −1.41 to +0.21. At one decision time, a single delayed play carried 20.4% of the weight. Earlier completions gained 7.50 yards on average versus 9.79 later. The 41-target replay measures one receiver's yards. This table measures what the offense gained.*
 
-*Left, each group contains 214 or 215 targets from receivers held out of training. Right, each line shows a nominal 95% range from resampling receivers and games separately, keeping predictions fixed. The comparisons add movement to context, change regression to trees on identical NFL inputs, then add sensors to the model with tests and grades. The dashed line marks the study's minimum useful improvement.*
+## Did advanced ML help?
 
-**Tree advantage.** Trees reduced error by **0.00737 (3.51%)** versus logistic regression. The range was +0.00242 to +0.01231. The adjusted p-value was 0.017 against zero across ten planned comparisons. The estimate cleared our 0.005 target, but the range includes smaller gains. Log loss, which penalizes confident mistakes, fell from 0.608 to 0.591.
+We trained on other receivers and tested on entire receivers held out of training. We used five groups twice, with three inner groups to tune model settings. We checked shared games and defenders, earlier seasons predicting later ones, and uncertainty by resampling receivers and games separately. All three seasons had been explored. These are retrospective checks.
 
-**How much does the training sample matter?** We retrained on 200 resampled sets of receivers with tuning settings fixed. Trees beat regression in **174/200** runs and met the 0.005 threshold in **88/200**. The middle 95% of gains ran from −0.00322 to +0.01341. This is why the selection is provisional.
+Logistic regression predicts a probability. Ridge regression predicts a number of yards. Boosted trees learn combinations of conditions that simpler models may miss.
 
-**Combine contribution.** Adding sensors to official tests and grades increased error by 0.00036. Shuffled profiles did as well or better in **73/100** trials. Only **1/200** refits reached the sensor improvement target. The proposed Big Data Bowl entry still lacks convincing evidence that these Combine measurements improve NFL predictions.
+A completion is 1 and an incompletion or interception is 0. **Brier error** averages the squared difference between the predicted probability and that result. **Yardage error** below is the average absolute miss in yards. Lower is better for both. We required improvements of 0.005 and 0.05 yards respectively.
 
-## How did we check for bias?
+| Test on real outcomes | Simpler model | Advanced model | Interpretation |
+|---|---:|---:|---|
+| Team completion on 5,351 attempts, using the same starting clock for both choices | Logistic regression 0.21321 | Boosted trees 0.21134 | Gain of 0.00186 fell short. |
+| Net yards on those attempts using movement up to the frame before the actual throw | Flexible regression 5.3388 | Boosted trees 5.3044 | Gain of 0.0344 yards fell short. |
+| Replay catch model, 1,968 available training targets and 125 held-out throws scored | Revised logistic 0.1726, flexible logistic 0.1696 | Boosted trees 0.1710, blend 0.1695 | The blend essentially tied flexible regression. The reported replay used the prespecified revised logistic model. |
 
-| Risk | What we checked and what remains |
-|---|---|
-| Memorizing a receiver | Two rounds of five folds held out whole receivers. Three inner folds selected settings. Missing values and scaling were fitted in training. Separate exclusions of shared games or tracked DBs preserved the tree lead. |
-| Playing time | WRs had 1–72 targets, median 10. Equal weight per WR gave Brier 0.19261 for trees versus 0.20361 for regression. Trees also led on each WR's first 10 and first 20 targets. Only four WRs had 40. Players without targets cannot receive an execution grade. |
-| Incomplete defense | A DB was visible on **484/1,072** targets. Trees led with and without a tracked DB. The nearest tracked DB may be different from the player responsible for coverage. Removing cushion and its missing flag also left trees ahead, 0.20986 versus 0.21744. |
-| Errors hidden by averages | The model forecast 61.64% versus 61.57% observed overall. For releases at 1.6–2.0 seconds it forecast 66.9% versus 70.9% observed. For 2.1–2.5 seconds it forecast 57.9% versus 55.0%. The model needs checking within each timing group. |
-| Season changes | Training on prior seasons only, trees beat regression in 2024 (0.20378 vs. 0.21327) and 2025 (0.20034 vs. 0.21040). Both seasons had been explored. These checks are retrospective. |
+**The key test was whether the advantage varies by situation.** We scored the same play twice with different timing inputs. After accounting for how likely the quarterback was to throw early, no model improved on a single average completion gap across the 5,351 passes. We cannot reliably tell a coach which situations benefit most.
 
-**What if we don't know who will get the ball?** Across 14,691 eligible plays with 79 rookie WRs, only 7.30% had a pass released to the selected WR in the next second. Only 4.49% ended in that specific catch. A separate model predicted this event directly. Its highest-scoring 10% contained **233 catches in 1,470 plays (15.85%)**. It barely beat direct regression on error (0.04065 vs. 0.04079). We also estimated the chance of a target and multiplied by the chance of a catch given a target (0.04073). An untargeted route counts as no such event, never as a drop. These scores answer a different question from the 61.6% catch rate.
+### Why predict a catch before release?
 
-## Can the simulation tell a quarterback to throw sooner?
+We added this **separate diagnostic** to ask how much of a catch was predictable before the quarterback released the ball. We hid release time, final route, actual distance and outcome. At 1.5 seconds the model used down, field position, score, clock, alignment, starting cushion, WR speed, acceleration and visible defender movement.
 
-Earlier passes had **0.77 more yards of separation** at release on 380 comparable targets. A different study of 5,351 team passes found an adjusted completion gap of **+8.01 percentage points**. On the same 5,045 passes with comparable distances, balancing air yards reduced the gap from **+5.27 to +0.02 points**. An earlier release may itself change the available distance. Neither comparison establishes a reliable gain in net yards.
+Of the 5,351 passes, 1,072 went to the preselected WR. Those 71 receivers caught 660 (61.6%). The other targets included 389 incompletions and 23 interceptions. Untargeted routes never counted as drops.
 
-The separate replay used a random forest for conditional density estimation (RFCDE) to generate plausible movement and ball flight, then logistic regression to estimate catches. For **41 quick targets** with shrinking space, 335,872 simulated flights favored throwing now over waiting half a second by **10.93 points and 0.75 receiving yards per target**. It assumed the same receiver and depth stayed available. No observed delayed throw matched every condition. On the actual quick throws it predicted 75.84% versus 85.26% observed with equal WR weight.
+- Histogram gradient boosting reduced Brier error from 0.21027 to **0.20290**, a **3.51%** reduction versus logistic regression. Its AUC of 0.719 means it ranked a catch above a miss in about 72% of pairs.
+- The adjusted p-value against zero was 0.017 across ten comparisons with forecasts held fixed. Trees won 174 of 200 retraining runs, clearing 0.005 in only 88. Early passes were underpredicted by 3.9 percentage points, later ones overpredicted by 2.9.
+- With release timing available in a different test, trees scored 0.19838 versus 0.20549 for logistic regression. That comparison was inconclusive after adjustment (p = 0.227).
 
-Those simulations reuse 41 real plays. The quarterback may already have seen a window that the tracking missed. An accurate forecast of an observed pass still leaves the outcome of waiting unknown.
+The fixed-time forecast estimates one probability on a pass to that WR. It was never used to generate the two timing estimates. [View the prediction checks](figures/catch-at-15.png).
 
-## What would settle the remaining questions?
+## What still prevents a recommendation?
 
-1. **Model selection.** Freeze the feature list, training procedure and 0.005 improvement threshold. Test on previously unseen receivers in a new season, check calibration by timing and playing time, and report uncertainty after retraining. Keep regression if the advantage fails to transfer.
-2. **Usefulness.** Give coaches equally sized sets of model-selected and randomly sampled misses. Hide which list is which. Compare actionable findings per hour and agreement between reviewers.
-3. **Release timing.** Randomly assign earlier or later release instructions on comparable practice repetitions. Balance quarterback, receiver, route and defense. Count every assigned play, including interceptions, sacks and scrambles. Compare completions and net yards per play before proposing a timing rule.
+- **Playing time.** Giving every receiver equal weight changed the estimated team yardage gap from −0.59 to +0.27. Only 21 WRs appeared at both timings with a shrinking window at a common decision time. We required 30. Only three were targeted at both timings.
+- **Missing choices.** A defensive back was tracked on just 484 of 1,072 targets at 1.5 seconds. We lack a full view of the quarterback's reads and pressure. In two deliberately constructed simulations of one million plays each, the observed gap was about eight points both when timing helped and when quarterbacks simply picked easier passes early. Either explanation fits that statistic.
+- **Combine value.** Adding tracked Gauntlet and dash speeds plus speed-out turn time and entry speed to tests and grades increased fixed-time Brier error from 0.20408 to 0.20444. Shuffled profiles did as well or better in 73 of 100 trials. On the 5,351 team passes the full model scored 0.21175 versus 0.21134 with NFL data alone. We have no dependable sensor advantage for a Big Data Bowl entry.
 
-[Run the notebook](WR_Quick_Throw_Separation.ipynb#Run-the-notebook) · [Earlier timing and simulation evidence](ANALYSIS.md) · [Competition data](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data)
+**Current use.** Review video of closing windows and examine why the quarterback released early. For Samsung Innovation Campus, the project demonstrates how to test a decision with predictive models, simulation and bias checks. A reliable timing recommendation remains an open question.
+
+**Next test.** Freeze the models and check prediction quality on new games. For a causal test, randomly assign earlier or delayed release cues on comparable practice repetitions with the same quarterback, receiver, route and defense. Allow the quarterback to switch targets. Score every assigned play, including sacks and scrambles. Check whether the uncertainty ranges support at least **two extra completions per 100 decisions and 0.25 more net yards per play**, the study's coaching thresholds.
+
+[Reproduce the results](WR_Quick_Throw_Separation.ipynb#Run-the-notebook) · [Competition data](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data)

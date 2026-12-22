@@ -1,8 +1,10 @@
-# Wide receiver separation on quick throws
+# Do quick throws create an offensive advantage?
 
-## Hypothesis
+**Earlier passes were completed more often and traveled shorter distances.** We found no reliable increase in net team yards. The quarterback may have acted on an opening he already saw.
 
-A quick throw may take advantage of a brief opening. Would the receiver still be open half a second later?
+This file preserves the studies in the order we ran them. We began by measuring receiver separation. We then [replayed the same target](#does-a-better-catch-model-change-the-result), [allowed the quarterback to change targets](#does-throwing-earlier-help-the-offense) and [compared passes at similar distances](#do-earlier-throws-cause-more-completions). The [model review](MODEL_REVIEW.md) explains how these results fit together and why we added a separate pre-release forecast.
+
+## Would the receiver still be open half a second later?
 
 [Five-yard test](#is-five-yards-a-reason-to-throw-early) · [Completion study](#do-earlier-throws-cause-more-completions) · [Team timing results](#does-throwing-earlier-help-the-offense) · [Study design](QUICK_THROW_PLAN.md) · [Check the available plays](WR_Quick_Throw_Separation.ipynb#Do-quick-throws-improve-catches-and-yards)
 
@@ -745,7 +747,11 @@ After balancing the recorded conditions, early throws traveled **3.7 air yards**
 | Let the QB change targets across 14,691 plays | Separate forests for throwing and waiting | The model estimated 9.9 points more completions and 0.67 fewer net yards per play for earlier releases. |
 | Test whether timing has to be the cause | Two Monte Carlo simulations of one million plays each | Both reproduced about an eight-point gap by design. In one, timing helped. In the other, the QB chose easier openings early and timing had zero effect. |
 
-**Did the models improve?** Boosted trees using only NFL information had the lowest average prediction error. On 1,072 passes to the selected receiver, they beat simple regression by 0.0071 Brier points. That promising result missed our statistical standard after checking multiple models. Adding Combine tracking did not reliably help.
+**Could ML identify a timing advantage?** Across all 5,351 passes, boosted trees lowered completion prediction error from 0.21321 to 0.21134 versus logistic regression. The improvement fell short of 0.005. A different predicted timing benefit for each situation scored worse than applying the same average gap everywhere.
+
+**What could we predict about a catch?** On 1,072 passes to the selected receiver with release timing known, trees beat simple regression by 0.0071 Brier points. That result missed our statistical standard after checking multiple models. Adding Combine tracking did not reliably help.
+
+Later, we hid release timing and [froze every play at 1.5 seconds](WR_Quick_Throw_Separation.ipynb#Predicting-a-catch-before-release). Trees lowered error by 3.51% versus regression. This follow-up measured how predictable the result was on a pass to that receiver. It supplied no estimate of what waiting would change.
 
 [Methods, simulations and full results](WR_Quick_Throw_Separation.ipynb#Do-earlier-passes-cause-more-completions)
 
