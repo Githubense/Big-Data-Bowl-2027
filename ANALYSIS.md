@@ -2,7 +2,7 @@
 
 **Would the same receiver benefit if the quarterback threw half a second earlier?** In the [matched passes](#quick-throws-across-three-seasons), early throws found receivers with more room. We could not establish that the timing improved catches or receiving yards. The [replay](#does-a-better-catch-model-change-the-result) estimates the alternative under assumptions about the defender and the pass remaining available.
 
-[Model review](MODEL_REVIEW.md) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Combine tests](#can-combine-tracking-identify-who-benefits-most)
+[Detailed report](MODEL_REVIEW.md) · [Model comparisons](MODEL_REVIEW.md#model-comparisons) · [Notebook](WR_Quick_Throw_Separation.ipynb) · [Combine tests](#can-combine-tracking-identify-who-benefits-most)
 
 This research log keeps earlier model versions and separate studies for reference. The [final section](#does-throwing-earlier-help-the-offense) covers a different decision where the quarterback could choose another target.
 
